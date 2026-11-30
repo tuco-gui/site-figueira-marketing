@@ -26,6 +26,7 @@ export default function Contato() {
     ].filter(Boolean);
 
     const url = `https://wa.me/5511951783049?text=${encodeURIComponent(lines.join("\n"))}`;
+    if (window.__figueiraConsentReady) window.dataLayer?.push({event:"contact_form_intent"});
     window.open(url, "_blank", "noopener,noreferrer");
     setSubmitted(true);
   };
