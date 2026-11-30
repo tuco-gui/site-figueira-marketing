@@ -1,21 +1,18 @@
 import React, { useEffect, useState } from "react";
-import { Outlet, useLocation } from "react-router-dom";
+import { Outlet } from "react-router-dom";
 import Navbar from "./Navbar";
 import Footer from "./Footer";
 
 export default function SiteLayout() {
-  const location = useLocation();
   const [consent, setConsent] = useState(() => { try { return localStorage.getItem("figueira-analytics-consent"); } catch { return null; } });
   useEffect(() => {
     if (consent !== "accepted") return;
     if (!["www.figueiramarketing.com.br","figueiramarketing.com.br"].includes(window.location.hostname)) return;
-    window.dataLayer = window.dataLayer || [];
-    if (!document.getElementById("figueira-gtm")) {
-      window.dataLayer.push({"gtm.start": Date.now(), event:"gtm.js"});
-      const script = document.createElement("script"); script.id = "figueira-gtm"; script.async = true; script.src = "https://www.googletagmanager.com/gtm.js?id=GTM-MSTLCC2W"; document.head.appendChild(script);
-    }
-    window.dataLayer.push({event:"figueira_page_view",page_path:location.pathname});
-  }, [consent, location.pathname]);
+    if (!window.gtag || window.__figueiraConsentReady) return;
+    window.gtag("consent","update",{analytics_storage:"granted",ad_storage:"granted",ad_user_data:"granted",ad_personalization:"denied"});
+    window.__figueiraConsentReady = true;
+    window.dataLayer.push({event:"figueira_consent_ready"});
+  }, [consent]);
   useEffect(() => {
     if (consent !== "accepted") return;
     const track = e => { const a = e.target.closest?.("a[href]"); if (!a) return; const href = a.getAttribute("href") || ""; const event = /^(https:\/\/(wa\.me|api\.whatsapp\.com)\/)/i.test(href) ? "contact_whatsapp" : href.startsWith("mailto:") ? "contact_email" : null; if(event) window.dataLayer?.push({event}); };
