@@ -44,17 +44,7 @@ export default function Contato() {
     start();
     setError("");setSaving(true);
     formId.current ||= crypto.randomUUID();
-    const lines = [
-      "Olá! Vim pelo site da Figueira Marketing.",
-      `Referência: FIG-${formId.current}`,
-      "",
-      `Nome: ${data.get("name") || ""}`,
-      `E-mail: ${data.get("email") || ""}`,
-      data.get("phone") ? `Telefone: ${data.get("phone")}` : null,
-      data.get("company") ? `Empresa: ${data.get("company")}` : null,
-      revenue ? `Faturamento: ${revenue}` : null,
-      data.get("message") ? `Desafio: ${data.get("message")}` : null,
-    ].filter(Boolean);
+    const lines = ["Olá! Vim pelo site da Figueira Marketing.", `Referência: FIG-${formId.current}`];
 
     const url = `https://wa.me/5511951783049?text=${encodeURIComponent(lines.join("\n"))}`;
     let result;
