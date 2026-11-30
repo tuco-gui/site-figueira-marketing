@@ -100,6 +100,7 @@ for(const [path,name,description] of routes){
  let html=base.replace(/<title>[\s\S]*?<\/title>/i,'<title>'+esc(title)+'</title>');
  for(const [attr,key,value] of [['name','description',description],['property','og:title',title],['property','og:description',description],['name','twitter:title',title],['name','twitter:description',description],['property','og:url',url],['property','og:site_name','Figueira Marketing']]){const tag='<meta '+attr+'="'+key+'" content="'+esc(value)+'" />';const re=new RegExp('<meta\\s+'+attr+'="'+key+'"[^>]*>','i');html=re.test(html)?html.replace(re,tag):html.replace('</head>',tag+'\n</head>');}
  html=html.replace(/<link\s+rel="canonical"[^>]*>/gi,'').replace('</head>','<link rel="canonical" href="'+url+'" />\n</head>');
+ html=html.replace('<head>', '<head>\n'+"<script>\nwindow.dataLayer=window.dataLayer||[];\nwindow.gtag=function(){window.dataLayer.push(arguments);};\nwindow.gtag('consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});\nwindow.dataLayer.push({'gtm.start':Date.now(),event:'gtm.js'});\n</script>\n<script async id=\"figueira-gtm\" src=\"https://www.googletagmanager.com/gtm.js?id=GTM-MSTLCC2W\"></script>");
  const file=path==='/'?'dist/index.html':join('dist',path.slice(1)+'.html');await mkdir(dirname(file),{recursive:true});await writeFile(file,html);
 }
 console.log('[figueira-seo] '+routes.length+' institutional HTML routes');
