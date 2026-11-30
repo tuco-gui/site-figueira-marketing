@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useRef, useEffect } from "react";
 import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -11,11 +11,54 @@ export default function Contato() {
   const [submitted, setSubmitted] = useState(false);
   const [revenue, setRevenue] = useState("");
 
-  const handleSubmit = (e) => {
+  const [saving, setSaving] = useState(false);
+  const [error, setError] = useState("");
+  const [whatsappUrl, setWhatsappUrl] = useState("");
+  const formId = useRef(null);
+  const started = useRef(false);
+  const completed = useRef(false);
+  const abandoned = useRef(false);
+  const track = (event) => {
+    if (window.__figueiraConsentReady) window.dataLayer?.push({event, form_name:"institutional_contact"});
+  };
+  const start = () => {
+    if (!started.current && window.__figueiraConsentReady) {
+      started.current = true;
+      track("contact_form_start");
+    }
+  };
+  useEffect(() => {
+    const leave = () => {
+      if (started.current && !completed.current && !abandoned.current && window.__figueiraConsentReady) {
+        abandoned.current = true;
+        window.gtag?.("event","contact_form_abandon",{send_to:"G-SHF8RND8CG",form_name:"institutional_contact",transport_type:"beacon"});
+      }
+    };
+    window.addEventListener("pagehide",leave);
+    return () => {window.removeEventListener("pagehide",leave);leave();};
+  },[]);
+  const handleSubmit = async (e) => {
     e.preventDefault();
+    if (saving || completed.current) return;
     const data = new FormData(e.currentTarget);
+    start();
+    setError("");setSaving(true);
+    formId.current ||= crypto.randomUUID();
+    let result;
+    try {
+      const response = await fetch("/api/institutional/contact",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({id:formId.current,name:data.get("name"),email:data.get("email"),phone:data.get("phone"),company:data.get("company"),message:data.get("message"),revenue,website:data.get("website")})});
+      result = await response.json();
+      if (!response.ok || !result.ok) throw new Error("Não foi possível registrar seu contato. Tente novamente.");
+    } catch(err) {
+      setSaving(false);setError(err.message || "Não foi possível registrar seu contato.");
+      return;
+    }
+    completed.current = true;
+    if(result.created && !result.is_test) track("generate_lead");
+    if(result.created && result.is_test) track("qa_lead_saved");
     const lines = [
       "Olá! Vim pelo site da Figueira Marketing.",
+      `Referência: FIG-${formId.current}`,
       "",
       `Nome: ${data.get("name") || ""}`,
       `E-mail: ${data.get("email") || ""}`,
@@ -26,8 +69,8 @@ export default function Contato() {
     ].filter(Boolean);
 
     const url = `https://wa.me/5511951783049?text=${encodeURIComponent(lines.join("\n"))}`;
-    if (window.__figueiraConsentReady) window.dataLayer?.push({event:"contact_form_intent"});
-    window.open(url, "_blank", "noopener,noreferrer");
+    setWhatsappUrl(url);
+    setSaving(false);
     setSubmitted(true);
   };
 
@@ -59,7 +102,7 @@ export default function Contato() {
                   </div>
                   <div>
                     <p className="text-sm font-medium">E-mail</p>
-                    <p className="text-sm text-muted-foreground">contato@figueiramarketing.com.br</p>
+                    <a href="mailto:contato@figueiramarketing.com.br" className="text-sm text-muted-foreground hover:underline">contato@figueiramarketing.com.br</a>
                   </div>
                 </div>
 
@@ -69,7 +112,7 @@ export default function Contato() {
                   </div>
                   <div>
                     <p className="text-sm font-medium">WhatsApp</p>
-                    <p className="text-sm text-muted-foreground">+55 (11) 95178-3049</p>
+                    <a href="https://wa.me/5511951783049" target="_blank" rel="noopener noreferrer" className="text-sm text-muted-foreground hover:underline">+55 (11) 95178-3049</a>
                   </div>
                 </div>
 
@@ -96,21 +139,22 @@ export default function Contato() {
                   <div className="w-16 h-16 rounded-full bg-accent/10 flex items-center justify-center mb-6">
                     <CheckCircle className="w-8 h-8 text-accent" />
                   </div>
-                  <h3 className="font-display font-bold text-2xl mb-3">Continue pelo WhatsApp</h3>
+                  <h3 className="font-display font-bold text-2xl mb-3">Cadastro recebido</h3>
                   <p className="text-muted-foreground">
-                    Abrimos a conversa com os dados preenchidos. Revise a mensagem e toque em enviar para concluir o contato.
+                    Seu contato foi registrado. Se quiser adiantar o atendimento, abra o WhatsApp e envie a mensagem.
                   </p>
+                  <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" className="mt-6 rounded-lg bg-accent text-accent-foreground px-6 py-3 font-semibold">Continuar no WhatsApp</a>
                 </div>
               ) : (
-                <form onSubmit={handleSubmit} className="p-8 rounded-2xl border border-border bg-white shadow-sm space-y-5">
+                <form onSubmit={handleSubmit} onChange={start} className="p-8 rounded-2xl border border-border bg-white shadow-sm space-y-5">
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div className="space-y-2">
                       <Label htmlFor="name">Nome completo</Label>
-                      <Input id="name" name="name" placeholder="Seu nome" required />
+                      <Input id="name" name="name" placeholder="Seu nome" minLength={2} maxLength={120} required />
                     </div>
                     <div className="space-y-2">
                       <Label htmlFor="email">E-mail</Label>
-                      <Input id="email" name="email" type="email" placeholder="seu@email.com" required />
+                      <Input id="email" name="email" type="email" placeholder="seu@email.com" maxLength={254} required />
                     </div>
                   </div>
 
@@ -127,7 +171,7 @@ export default function Contato() {
 
                   <div className="space-y-2">
                     <Label htmlFor="revenue">Faturamento mensal (opcional)</Label>
-                    <Select onValueChange={setRevenue}>
+                    <Select onValueChange={v=>{setRevenue(v);start();}}>
                       <SelectTrigger>
                         <SelectValue placeholder="Selecione uma faixa" />
                       </SelectTrigger>
@@ -146,11 +190,15 @@ export default function Contato() {
                     <Textarea id="message" name="message" placeholder="Conte sobre seu desafio de crescimento" className="h-28" />
                   </div>
 
+                  <input name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" style={{position:"absolute",left:"-10000px"}} />
+                  {error && <p role="alert" className="text-red-700 text-sm">{error}</p>}
+                  <p className="text-xs text-muted-foreground">Usaremos seus dados para responder ao seu contato. Consulte nossa <a href="/politica-de-privacidade" className="underline">Política de Privacidade</a>.</p>
                   <Button
+                    disabled={saving}
                     type="submit"
                     className="w-full bg-accent text-accent-foreground hover:opacity-90 transition-opacity py-3 text-base font-semibold"
                   >
-                    Continuar no WhatsApp
+                    {saving ? "Registrando..." : "Enviar contato"}
                   </Button>
 
                   <p className="text-xs text-muted-foreground text-center">
