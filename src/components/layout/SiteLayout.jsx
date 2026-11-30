@@ -9,7 +9,7 @@ export default function SiteLayout() {
     if (consent !== "accepted") return;
     if (!["www.figueiramarketing.com.br","figueiramarketing.com.br"].includes(window.location.hostname)) return;
     if (!window.gtag || window.__figueiraConsentReady) return;
-    window.gtag("consent","update",{analytics_storage:"granted",ad_storage:"granted",ad_user_data:"granted",ad_personalization:"denied"});
+    window.gtag("consent","update",{analytics_storage:"granted",ad_storage:"granted",ad_user_data:"denied",ad_personalization:"denied"});
     window.__figueiraConsentReady = true;
     window.dataLayer.push({event:"figueira_consent_ready"});
   }, [consent]);
