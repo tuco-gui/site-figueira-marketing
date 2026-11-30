@@ -15,7 +15,7 @@ export default function SiteLayout() {
   }, [consent]);
   useEffect(() => {
     if (consent !== "accepted") return;
-    const track = e => { const a = e.target.closest?.("a[href]"); if (!a) return; const href = a.getAttribute("href") || ""; const event = /^(https:\/\/(wa\.me|api\.whatsapp\.com)\/)/i.test(href) ? "contact_whatsapp" : href.startsWith("mailto:") ? "contact_email" : null; if(event) window.dataLayer?.push({event}); };
+    const track = e => { const a = e.target.closest?.("a[href]"); if (!a) return; const href = a.getAttribute("href") || ""; const event = /^(https:\/\/(wa\.me|api\.whatsapp\.com)\/)/i.test(href) ? "contact_whatsapp" : href.startsWith("mailto:") ? "contact_email" : null; if(event && window.__figueiraConsentReady) window.gtag?.("event",event,{send_to:"G-SHF8RND8CG",transport_type:"beacon"}); };
     document.addEventListener("click",track); return () => document.removeEventListener("click",track);
   }, [consent]);
   const choose = value => { try { localStorage.setItem("figueira-analytics-consent",value); } catch {} setConsent(value); if(value === "rejected" && document.getElementById("figueira-gtm")) window.location.reload(); };
