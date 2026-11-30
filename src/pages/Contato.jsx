@@ -19,7 +19,7 @@ export default function Contato() {
   const completed = useRef(false);
   const abandoned = useRef(false);
   const track = (event) => {
-    if (window.__figueiraConsentReady) window.dataLayer?.push({event, form_name:"institutional_contact"});
+    if (window.__figueiraConsentReady) window.gtag?.("event",event,{send_to:"G-SHF8RND8CG",form_name:"institutional_contact",...(event==="qa_lead_saved"?{debug_mode:true}:{})});
   };
   const start = () => {
     if (!started.current && window.__figueiraConsentReady) {
@@ -67,7 +67,7 @@ export default function Contato() {
       return;
     }
     completed.current = true;
-    if(result.created && !result.is_test) track("generate_lead");
+    if(result.created && !result.is_test) { track("generate_lead"); if(window.__figueiraConsentReady) window.dataLayer?.push({event:"figueira_lead_confirmed"}); }
     if(result.created && result.is_test) track("qa_lead_saved");
     setWhatsappUrl(url);
     setSaving(false);
