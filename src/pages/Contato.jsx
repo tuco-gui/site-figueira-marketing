@@ -44,18 +44,6 @@ export default function Contato() {
     start();
     setError("");setSaving(true);
     formId.current ||= crypto.randomUUID();
-    let result;
-    try {
-      const response = await fetch("/api/institutional/contact",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({id:formId.current,name:data.get("name"),email:data.get("email"),phone:data.get("phone"),company:data.get("company"),message:data.get("message"),revenue,website:data.get("website")})});
-      result = await response.json();
-      if (!response.ok || !result.ok) throw new Error("Não foi possível registrar seu contato. Tente novamente.");
-    } catch(err) {
-      setSaving(false);setError(err.message || "Não foi possível registrar seu contato.");
-      return;
-    }
-    completed.current = true;
-    if(result.created && !result.is_test) track("generate_lead");
-    if(result.created && result.is_test) track("qa_lead_saved");
     const lines = [
       "Olá! Vim pelo site da Figueira Marketing.",
       `Referência: FIG-${formId.current}`,
@@ -69,6 +57,18 @@ export default function Contato() {
     ].filter(Boolean);
 
     const url = `https://wa.me/5511951783049?text=${encodeURIComponent(lines.join("\n"))}`;
+    let result;
+    try {
+      const response = await fetch("/api/institutional/contact",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({id:formId.current,name:data.get("name"),email:data.get("email"),phone:data.get("phone"),company:data.get("company"),message:data.get("message"),revenue,website:data.get("website")})});
+      result = await response.json();
+      if (!response.ok || !result.ok) throw new Error("Não foi possível registrar seu contato. Tente novamente.");
+    } catch(err) {
+      setSaving(false);setError(err.message || "Não foi possível registrar seu contato.");setWhatsappUrl(url);
+      return;
+    }
+    completed.current = true;
+    if(result.created && !result.is_test) track("generate_lead");
+    if(result.created && result.is_test) track("qa_lead_saved");
     setWhatsappUrl(url);
     setSaving(false);
     setSubmitted(true);
@@ -191,7 +191,7 @@ export default function Contato() {
                   </div>
 
                   <input name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" style={{position:"absolute",left:"-10000px"}} />
-                  {error && <p role="alert" className="text-red-700 text-sm">{error}</p>}
+                  {error && <div role="alert" className="text-red-700 text-sm">{error} <a className="underline font-medium" href={whatsappUrl} target="_blank" rel="noopener noreferrer">Falar diretamente pelo WhatsApp</a></div>}
                   <p className="text-xs text-muted-foreground">Usaremos seus dados para responder ao seu contato. Consulte nossa <a href="/politica-de-privacidade" className="underline">Política de Privacidade</a>.</p>
                   <Button
                     disabled={saving}
