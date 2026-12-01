@@ -1,9 +1,10 @@
 import React, { useEffect, useState } from "react";
-import { Outlet } from "react-router-dom";
+import { Outlet, useLocation } from "react-router-dom";
 import Navbar from "./Navbar";
 import Footer from "./Footer";
 
 export default function SiteLayout() {
+  const { pathname } = useLocation();
   const [consent, setConsent] = useState(() => { try { return localStorage.getItem("figueira-analytics-consent"); } catch { return null; } });
   useEffect(() => {
     if (consent !== "accepted") return;
@@ -15,9 +16,39 @@ export default function SiteLayout() {
   }, [consent]);
   useEffect(() => {
     if (consent !== "accepted") return;
-    const track = e => { const a = e.target.closest?.("a[href]"); if (!a) return; const href = a.getAttribute("href") || ""; const event = /^(https:\/\/(wa\.me|api\.whatsapp\.com)\/)/i.test(href) ? "contact_whatsapp" : href.startsWith("mailto:") ? "contact_email" : null; if(event && window.__figueiraConsentReady) window.gtag?.("event",event,{send_to:"G-SHF8RND8CG",transport_type:"beacon"}); };
-    document.addEventListener("click",track); return () => document.removeEventListener("click",track);
+    const track = e => {
+      if (!window.__figueiraConsentReady) return;
+      const a = e.target.closest?.("a[href]");
+      if (!a) return;
+      const href = a.getAttribute("href") || "";
+      let event = /^(https:\/\/(wa\.me|api\.whatsapp\.com)\/)/i.test(href) ? "figueira_whatsapp" : href.startsWith("mailto:") ? "figueira_email" : null;
+      if (!event) {
+        try { const url = new URL(href, window.location.href); if (url.origin === window.location.origin && url.pathname.replace(/\/$/, "") === "/contato") event = "figueira_cta_contact"; } catch {}
+      }
+      if (event) window.dataLayer?.push({event});
+    };
+    document.addEventListener("click",track,true);
+    return () => document.removeEventListener("click",track,true);
   }, [consent]);
+  useEffect(() => {
+    if (consent !== "accepted") return;
+    const thresholds = [25,50,75,90,100];
+    const reached = new Set();
+    const scroll = () => {
+      if (!window.__figueiraConsentReady) return;
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      if (max <= 1 || window.scrollY <= 0) return;
+      const depth = max - window.scrollY <= 2 ? 100 : Math.min(100,window.scrollY/max*100);
+      for (const threshold of thresholds) {
+        if (depth >= threshold && !reached.has(threshold)) {
+          reached.add(threshold);
+          window.dataLayer?.push({event:"figueira_scroll_"+threshold});
+        }
+      }
+    };
+    window.addEventListener("scroll",scroll,{passive:true});
+    return () => window.removeEventListener("scroll",scroll);
+  }, [consent,pathname]);
   const choose = value => { try { localStorage.setItem("figueira-analytics-consent",value); } catch {} setConsent(value); if(value === "rejected" && document.getElementById("figueira-gtm")) window.location.reload(); };
   return (
     <div className="min-h-screen flex flex-col">
