@@ -30,7 +30,7 @@
   for(const p of d.posts){const row=node('div',undefined,'editor-item'),b=node('button',p.title);b.type='button';b.addEventListener('click',()=>display(p));row.append(b,node('div',p.status,'small'));root.append(row);}
  }
  function showInsights(d){
-  $('editor-metrics').textContent='Período: '+d.period.start+' a '+d.period.end+'\nSearch Console: '+d.sourceStatus.search_console+' | '+d.organicCount+' consultas\nGoogle Ads: '+d.sourceStatus.google_ads+' | '+d.paidCount+' termos\nGA4: '+d.sourceStatus.analytics+'\n'+(d.ga4||[]).slice(0,15).map(x=>JSON.stringify(x)).join('\n');
+  $('editor-metrics').textContent=(d.capturedAt?'Dados coletados em '+new Date(d.capturedAt).toLocaleString('pt-BR')+' (última coleta)\n':'')+'Período: '+d.period.start+' a '+d.period.end+'\nSearch Console: '+d.sourceStatus.search_console+' | '+d.organicCount+' consultas\nGoogle Ads: '+d.sourceStatus.google_ads+' | '+d.paidCount+' termos\nGA4: '+d.sourceStatus.analytics+'\n'+(d.ga4||[]).slice(0,15).map(x=>JSON.stringify(x)).join('\n');
   const root=$('editor-candidates');root.replaceChildren();
   for(const [title,rows] of [['Oportunidades Google Ads',d.paidGaps],['Oportunidades Search Console',d.organicGaps],['Hipóteses estratégicas (sem volume comprovado)',d.editorial]]){
    const group=node('div',undefined,'candidate-group');group.append(node('h3',title));if(!rows?.length)group.append(node('p','Nenhuma pauta disponível.','small'));

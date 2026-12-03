@@ -12,3 +12,6 @@ Referência funcional: site-consult-homologacao, api/consult/{generate-article,s
 3. Agendamento: provisionar FIGUEIRA_BLOG_CRON_SECRET no servidor e Edge Function, deploy da função com JWT, testar e só então habilitar FIGUEIRA_BLOG_AUTOMATION_ENABLED e agendamento autorizado n8n.
 4. Publicar commit no main do site institucional após gate, sem GitHub Actions. Validar produção: desktop/mobile, login real, dados privados, sitemap, HTTP 200/404, consentimento e eventos, preservar Consult e contato. Registrar dimensões GA4 article_slug/article_category e submeter sitemap ao Search Console.
 5. Após validação, reconciliar playbook brain/05-processos/SITE-BLOG-E-RELATORIOS.md com implementação e evidências. Não declarar produção ativa antes de verificar.
+
+## Atualização institucional por coleta
+A tabela de métricas contém a última coleta real do Gateway institucional, com período e timestamp visíveis no painel. Ads indisponível não equivale a zero demanda. A geração agendada pode operar através de agente autorizado, escrevendo apenas artigos em revisão e sem usar credenciais de clientes. O endpoint de IA síncrona depende de configuração exclusiva do provedor. O layout público é gerado a partir de Navbar/Footer oficiais no build; não há cópia manual do menu.

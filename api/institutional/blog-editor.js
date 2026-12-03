@@ -3,6 +3,14 @@ import {createRepository,createGoogleSources,requestAI} from '../../server/blog-
 import {error,cleanArticle,selectOpportunities,generationPrompt,optimizationRules,trim} from '../../server/blog-engine/core.js';
 const repo=createRepository(cfg), google=createGoogleSources(cfg);
 const respond=(res,status,data)=>{res.setHeader('Content-Type','application/json; charset=utf-8');res.setHeader('Cache-Control','private, no-store');res.setHeader('X-Robots-Tag','noindex, nofollow');return res.status(status).end(JSON.stringify(data));};
+async function readMetrics(token){
+ const snapshot=await repo.metricsSnapshot(token).catch(()=>null);
+ if(snapshot?.payload){
+  const d=snapshot.payload;
+  return {...d,capturedAt:snapshot.captured_at,mode:'snapshot'};
+ }
+ return google.read();
+}
 const tokenOf=req=>String(req.headers.authorization||'').match(/^Bearer (.+)$/i)?.[1]||'';
 const hostOf=req=>String(req.headers.host||'').toLowerCase().split(':')[0];
 const acceptedHosts=new Set(['www.figueiramarketing.com.br','figueiramarketing.com.br']);
@@ -27,9 +35,9 @@ export default async function handler(req,res){
    return respond(res,200,{post:await repo.transition(token,b.id,from,to)});
   }
   if(action==='insights'||action==='auto'){
-   const [posts,data]=await Promise.all([repo.listPrivate(token),google.read()]);
+   const [posts,data]=await Promise.all([repo.listPrivate(token),readMetrics(token)]);
    const gaps=selectOpportunities(cfg,{posts,...data});
-   if(action==='insights')return respond(res,200,{...gaps,period:data.period,sourceStatus:data.sourceStatus,organicCount:data.organic.length,paidCount:data.paid.length,ga4:data.ga4});
+   if(action==='insights')return respond(res,200,{...gaps,period:data.period,sourceStatus:data.sourceStatus,organicCount:data.organic.length,paidCount:data.paid.length,ga4:data.ga4,capturedAt:data.capturedAt,mode:data.mode||"live"});
    if(!gaps.selected)return respond(res,200,{status:'no_candidate',message:'Sem oportunidade comprovada nova. Use uma hipótese editorial manualmente.',sourceStatus:data.sourceStatus});
    const selected=gaps.selected;
    const raw=await requestAI(generationPrompt(cfg,selected));
@@ -43,7 +51,7 @@ export default async function handler(req,res){
    // A indicação de origem paga/orgânica precisa ser verificada novamente; não confiar no navegador.
    let selected={term,category:trim(insight.category,100),source:'editorial',context:trim(insight.context,4000)};
    if(['google_ads','search_console'].includes(insight.source)){
-    const [posts,data]=await Promise.all([repo.listPrivate(token),google.read()]);
+    const [posts,data]=await Promise.all([repo.listPrivate(token),readMetrics(token)]);
     const g=selectOpportunities(cfg,{posts,...data}), verified=[...g.paidGaps,...g.organicGaps].find(x=>x.term===term&&x.source===insight.source);
     if(!verified)throw error(422,'A pauta não está disponível na fonte verificada.');
     selected={...selected,...verified};

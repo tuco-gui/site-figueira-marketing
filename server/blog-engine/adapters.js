@@ -29,6 +29,7 @@ export function createRepository(config,{fetcher=fetch,env=process.env}={}){
   async logout(token){await request('/auth/v1/logout',{token,method:'POST'});},
   listPublic:()=>request(endpoint+'?status=eq.published&select='+publicFields+'&order=published_at.desc&limit=500'),
   async getPublic(slug){return (await request(endpoint+'?status=eq.published&slug=eq.'+encodeURIComponent(slug)+'&select='+publicFields+'&limit=1'))?.[0]||null;},
+  async metricsSnapshot(token){const rows=await request('/rest/v1/figueira_institutional_blog_metrics?id=eq.latest&select=captured_at,payload',{token});return rows?.[0]||null;},
   listPrivate:token=>request(endpoint+'?select=*&order=updated_at.desc&limit=500',{token}),
   async save(token,article,id){
    const data={...article,status:'draft',published_at:null,updated_at:new Date().toISOString()};
