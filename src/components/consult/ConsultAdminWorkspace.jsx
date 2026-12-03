@@ -1,7 +1,7 @@
-import React, { useCallback, useEffect, useMemo, useState } from 'react'
+import React, { useCallback, useEffect, useState } from 'react'
 import {
-  Activity, BarChart3, BookOpen, ChevronRight, FileBarChart2, Gauge,
-  Lightbulb, Link2, RefreshCw, Tags, Users, UserRound, Search, Megaphone,
+  Activity, BarChart3, BookOpen, ChevronRight,
+  Lightbulb, Link2, RefreshCw, Users, UserRound, Search, Megaphone,
   PanelLeftClose, PanelLeftOpen, CheckCircle2,
 } from 'lucide-react'
 import SitePostsAdmin from '@/components/consult/SitePostsAdmin'
