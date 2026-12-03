@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build && node scripts/prerender-consult-seo.mjs && node scripts/prerender-figueira-seo.mjs",
+    "build": "vite build && node scripts/prerender-consult-seo.mjs && node scripts/prerender-figueira-seo.mjs && node scripts/build-blog-shell.mjs",
     "lint": "eslint . --quiet",
     "lint:fix": "eslint . --fix",
     "test": "node --test test/*.test.js",

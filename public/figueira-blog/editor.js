@@ -5,7 +5,7 @@
  async function api(action,extra={}){
   const r=await fetch('/api/institutional/blog-editor',{method:'POST',headers:{'Content-Type':'application/json',...(token?{Authorization:'Bearer '+token}:{})},body:JSON.stringify({action,...extra})});
   const data=await r.json().catch(()=>({error:'Servidor editorial indisponível.'}));
-  if(!r.ok){if(r.status===401&&token){token='';workspace.hidden=true;login.hidden=false;}throw Error(data.error||'Falha na operação.');}
+  if(!r.ok){if(r.status===401&&token){token='';workspace.hidden=true;login.hidden=false;$('editor-header').hidden=true;}throw Error(data.error||'Falha na operação.');}
   return data;
  }
  const fields=['title','slug','category','excerpt','content_markdown','seo_title','seo_description','keywords','tags'];
@@ -38,10 +38,10 @@
   }
  }
  async function run(fn){if(locked)return;locked=true;say('Processando...');try{await fn();}catch(e){say(e.message);}finally{locked=false;}}
- login.addEventListener('submit',e=>{e.preventDefault();run(async()=>{const d=await api('login',{email:login.elements.email.value,password:login.elements.password.value});login.elements.password.value='';token=d.token;role=d.role;login.hidden=true;workspace.hidden=false;display(null);await load();say('Sessão interna autenticada.');});});
+ login.addEventListener('submit',e=>{e.preventDefault();run(async()=>{const d=await api('login',{email:login.elements.email.value,password:login.elements.password.value});login.elements.password.value='';token=d.token;role=d.role;login.hidden=true;workspace.hidden=false;$('editor-header').hidden=false;display(null);await load();say('Sessão interna autenticada.');});});
  form.addEventListener('submit',e=>{e.preventDefault();run(async()=>{const d=await api('save',{id:current?.id,article:article()});display(d.post);await load();say('Rascunho salvo. Nada foi publicado.');});});
  workspace.addEventListener('click',e=>{const b=e.target.closest('[data-action]');if(!b)return;const action=b.dataset.action;run(async()=>{
-  if(action==='logout'){try{await api('logout');}finally{token='';role='';display(null);workspace.hidden=true;login.hidden=false;}say('Sessão encerrada.');return;}
+  if(action==='logout'){try{await api('logout');}finally{token='';role='';display(null);workspace.hidden=true;login.hidden=false;$('editor-header').hidden=true;}say('Sessão encerrada.');return;}
   if(action==='new'){display(null);say('Novo artigo.');return;}
   if(action==='insights'){showInsights(await api('insights'));say('Fontes consultadas. Métricas ausentes não foram inventadas.');return;}
   if(action==='auto'){const d=await api('auto');if(d.post){display(d.post);await load();}say(d.message||'Rascunho criado em revisão.');return;}

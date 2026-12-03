@@ -42,7 +42,7 @@ function MenuIcon({ open }) {
   );
 }
 
-export default function Navbar() {
+export default function Navbar({ staticShell = false } = {}) {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [solutionsOpen, setSolutionsOpen] = useState(false);
@@ -63,7 +63,7 @@ export default function Navbar() {
   return (
     <>
       <motion.header
-        initial={{ y: -90 }}
+        initial={staticShell ? false : { y: -90 }}
         animate={{ y: 0 }}
         transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
         className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${scrolled ? "bg-white/92 backdrop-blur-xl border-b border-black/10 py-2" : "bg-white/78 backdrop-blur-md py-3"}`}
