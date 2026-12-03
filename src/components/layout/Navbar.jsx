@@ -82,13 +82,13 @@ export default function Navbar({ staticShell = false } = {}) {
             </Link>
 
             <nav className="hidden lg:flex items-center gap-1">
-              <Link to="/" className="relative px-4 py-2 text-sm font-medium text-foreground/70 hover:text-foreground group">
+              <Link to="/" className="relative px-2 xl:px-4 py-2 whitespace-nowrap text-sm font-medium text-foreground/70 hover:text-foreground group">
                 Home
                 <span className="absolute left-4 right-4 bottom-0 h-px bg-[#C4191F] scale-x-0 group-hover:scale-x-100 transition-transform origin-left" />
               </Link>
 
               <div className="relative" onMouseEnter={() => setSolutionsOpen(true)} onMouseLeave={() => setSolutionsOpen(false)}>
-                <button className="relative px-4 py-2 text-sm font-medium text-foreground/70 hover:text-foreground">
+                <button className="relative px-2 xl:px-4 py-2 whitespace-nowrap text-sm font-medium text-foreground/70 hover:text-foreground">
                   Soluções
                 </button>
 
@@ -129,20 +129,21 @@ export default function Navbar({ staticShell = false } = {}) {
                 </AnimatePresence>
               </div>
 
-              <Link to="/stack-digital" className="relative px-4 py-2 text-sm font-medium text-foreground/70 hover:text-foreground group">Stack Digital</Link>
-              <Link to="/cases" className="relative px-4 py-2 text-sm font-medium text-foreground/70 hover:text-foreground group">
+              <Link to="/stack-digital" className="relative px-2 xl:px-4 py-2 whitespace-nowrap text-sm font-medium text-foreground/70 hover:text-foreground group">Stack Digital</Link>
+              <Link to="/cases" className="relative px-2 xl:px-4 py-2 whitespace-nowrap text-sm font-medium text-foreground/70 hover:text-foreground group">
                 Cases
                 <span className="absolute left-4 right-4 bottom-0 h-px bg-[#C4191F] scale-x-0 group-hover:scale-x-100 transition-transform origin-left" />
               </Link>
-              <a href="/blog" className="relative px-4 py-2 text-sm font-medium text-foreground/70 hover:text-foreground">Blog</a>
-              <Link to="/sobre" className="relative px-4 py-2 text-sm font-medium text-foreground/70 hover:text-foreground group">
+              <a href="/blog" className="relative px-2 xl:px-4 py-2 whitespace-nowrap text-sm font-medium text-foreground/70 hover:text-foreground">Blog</a>
+              <Link to="/sobre" className="relative px-2 xl:px-4 py-2 whitespace-nowrap text-sm font-medium text-foreground/70 hover:text-foreground group">
                 Sobre
                 <span className="absolute left-4 right-4 bottom-0 h-px bg-[#C4191F] scale-x-0 group-hover:scale-x-100 transition-transform origin-left" />
               </Link>
+              <a href="/admin" className="relative px-2 xl:px-4 py-2 whitespace-nowrap text-sm font-medium text-foreground/70 hover:text-foreground">Admin</a>
             </nav>
 
             <div className="hidden lg:flex items-center">
-              <Link to="/contato" className="inline-flex min-h-[48px] items-center justify-center px-6 py-3 text-sm font-semibold rounded-lg bg-accent text-white hover:brightness-95 hover:shadow-lg hover:shadow-accent/20 transition-all duration-300">
+              <Link to="/contato" className="inline-flex min-h-[48px] items-center justify-center px-4 xl:px-6 py-3 whitespace-nowrap text-sm font-semibold rounded-lg bg-accent text-white hover:brightness-95 hover:shadow-lg hover:shadow-accent/20 transition-all duration-300">
                 Fale com a Figueira
               </Link>
             </div>
@@ -165,12 +166,8 @@ export default function Navbar({ staticShell = false } = {}) {
           >
             <div className="px-6 pb-12">
               <Link to="/" className="block py-4 text-2xl font-display font-black border-b border-white/10">Home</Link>
-              <Link to="/stack-digital" className="block py-4 text-2xl font-display font-black border-b border-white/10">Stack Digital</Link>
-              <Link to="/cases" className="block py-4 text-2xl font-display font-black border-b border-white/10">Cases</Link>
-              <a href="/blog" className="block py-4 text-2xl font-display font-black border-b border-white/10">Blog</a>
-              <Link to="/sobre" className="block py-4 text-2xl font-display font-black border-b border-white/10">Sobre</Link>
-              <div className="pt-8">
-                <div className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#C4191F] mb-5">Soluções</div>
+              <details className="border-b border-white/10">
+                <summary className="cursor-pointer py-4 text-2xl font-display font-black">Soluções</summary>
                 {groups.map((group) => (
                   <div key={group.label} className="mb-8">
                     <div className="text-xs uppercase tracking-wider text-white/35 mb-2">{group.label}</div>
@@ -179,7 +176,12 @@ export default function Navbar({ staticShell = false } = {}) {
                     ))}
                   </div>
                 ))}
-              </div>
+              </details>
+              <Link to="/stack-digital" className="block py-4 text-2xl font-display font-black border-b border-white/10">Stack Digital</Link>
+              <Link to="/cases" className="block py-4 text-2xl font-display font-black border-b border-white/10">Cases</Link>
+              <a href="/blog" className="block py-4 text-2xl font-display font-black border-b border-white/10">Blog</a>
+              <Link to="/sobre" className="block py-4 text-2xl font-display font-black border-b border-white/10">Sobre</Link>
+              <a href="/admin" className="block py-4 text-2xl font-display font-black border-b border-white/10">Admin</a>
               <Link to="/contato" className="block w-full text-center px-6 py-4 rounded-lg bg-accent text-white font-semibold mt-6">
                 Falar com a Figueira
               </Link>
