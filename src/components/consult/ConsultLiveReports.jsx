@@ -49,7 +49,7 @@ function monthLabel(value) {
   return new Date(Date.UTC(Number(match[1]), Number(match[2]) - 1, 1)).toLocaleDateString('pt-BR', { month: 'short', year: '2-digit', timeZone: 'UTC' })
 }
 
-function Metric({ label, value, note, tone = '' }) {
+function Metric({ label, value, note = '', tone = '' }) {
   return <article className={`consult-admin-metric ${tone}`}><p>{label}</p><strong>{value}</strong>{note && <small>{note}</small>}</article>
 }
 
@@ -57,7 +57,7 @@ function Panel({ title, subtitle, children, className = '' }) {
   return <article className={`consult-admin-report-panel ${className}`}><header><div><h3>{title}</h3>{subtitle && <p>{subtitle}</p>}</div></header>{children}</article>
 }
 
-function ReportTable({ title, rows = [], fields, emptyText, subtitle }) {
+function ReportTable({ title, rows = [], fields, emptyText = '', subtitle = '' }) {
   return <Panel title={title} subtitle={subtitle}>
     {rows.length ? <div className="consult-admin-table-wrap"><table className="consult-admin-table"><thead><tr>{fields.map(field => <th key={field.key}>{field.label}</th>)}</tr></thead><tbody>{rows.map((row, index) => <tr key={`${row.key || row.url || index}-${index}`}>{fields.map(field => <td key={field.key}>{field.render ? field.render(row[field.key], row) : row[field.key] || '—'}</td>)}</tr>)}</tbody></table></div> : <p className="consult-admin-report-empty">{emptyText || 'Sem dados disponíveis neste período.'}</p>}
   </Panel>

@@ -7,7 +7,9 @@ import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Mail, Phone, MapPin, CheckCircle } from "lucide-react";
 
+/** @typedef {Window & {__figueiraConsentReady?: boolean, dataLayer?: Array<{event: string}>}} TrackingWindow */
 export default function Contato() {
+  const trackingWindow = /** @type {TrackingWindow} */ (window);
   const [submitted, setSubmitted] = useState(false);
   const [revenue, setRevenue] = useState("");
 
@@ -19,19 +21,19 @@ export default function Contato() {
   const completed = useRef(false);
   const abandoned = useRef(false);
   const track = (event) => {
-    if (window.__figueiraConsentReady) window.dataLayer?.push({event});
+    if (trackingWindow.__figueiraConsentReady) trackingWindow.dataLayer?.push({event});
   };
   const start = () => {
-    if (!started.current && window.__figueiraConsentReady) {
+    if (!started.current && trackingWindow.__figueiraConsentReady) {
       started.current = true;
       track("figueira_form_start");
     }
   };
   useEffect(() => {
     const leave = () => {
-      if (started.current && !completed.current && !abandoned.current && window.__figueiraConsentReady) {
+      if (started.current && !completed.current && !abandoned.current && trackingWindow.__figueiraConsentReady) {
         abandoned.current = true;
-        window.dataLayer?.push({event:"figueira_form_abandon"});
+        trackingWindow.dataLayer?.push({event:"figueira_form_abandon"});
       }
     };
     window.addEventListener("pagehide",leave);

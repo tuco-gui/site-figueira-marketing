@@ -64,7 +64,7 @@ function statusLabel(post) {
   return 'Rascunho'
 }
 
-export default function SitePostsAdmin({ session, client, project, profile, initialInsight, onInsightConsumed }) {
+export default function SitePostsAdmin({ session, client, project, profile, initialInsight = null, onInsightConsumed = undefined }) {
   const [posts, setPosts] = useState([])
   const [draft, setDraft] = useState(emptyDraft)
   const [loading, setLoading] = useState(true)

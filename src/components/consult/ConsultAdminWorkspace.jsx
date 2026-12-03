@@ -1,7 +1,7 @@
 import React, { useCallback, useEffect, useState } from 'react'
 import {
   Activity, BarChart3, BookOpen, ChevronRight,
-  Lightbulb, Link2, RefreshCw, Users, UserRound, Search, Megaphone,
+  Lightbulb, Link2, RefreshCw, Users, UsersRound, UserRound, Search, Megaphone,
   PanelLeftClose, PanelLeftOpen, CheckCircle2,
 } from 'lucide-react'
 import SitePostsAdmin from '@/components/consult/SitePostsAdmin'
@@ -98,7 +98,7 @@ function safeFields(row) {
   return Object.keys(row || {}).filter(key => !/(secret|token|password|credential|api_key|apikey)/i.test(key))
 }
 
-function DataTable({ rows, columns, loading, error, emptyText }) {
+function DataTable({ rows, columns, loading, error, emptyText = "" }) {
   if (loading) return <div className="consult-admin-panel-state">Carregando registros...</div>
   if (error) return <div role="alert" className="consult-admin-alert consult-admin-alert-error">{error}</div>
   if (!rows.length) return <div className="consult-admin-panel-state">{emptyText || 'Ainda não há registros nesta área.'}</div>
@@ -147,9 +147,9 @@ export default function ConsultAdminWorkspace({ session, client, project, profil
     const results = await Promise.all(entries.map(async ([key, table]) => {
       try {
         const rows = await fetchRows(table, session.access_token, key !== 'users')
-        return [key, { rows, error: '' }]
+        return /** @type {const} */ ([key, { rows, error: '' }])
       } catch (err) {
-        return [key, { rows: [], error: err.message || 'Falha ao carregar.' }]
+        return /** @type {const} */ ([key, { rows: [], error: err.message || 'Falha ao carregar.' }])
       }
     }))
     setData(Object.fromEntries(results.map(([key, value]) => [key, value.rows])))

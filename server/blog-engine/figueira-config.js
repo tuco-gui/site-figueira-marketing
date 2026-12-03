@@ -4,7 +4,7 @@ export const figueiraBlog = Object.freeze({
   portalOrigin:'https://jinhjdvrjvmammumbacz.supabase.co',
   table:'figueira_institutional_blog_posts',
   portalKeyEnv:'FIGUEIRA_PORTAL_ANON_KEY',
-  blogPath:'/blog', adminPath:'/admin/blog', contactPath:'/contato',
+  blogPath:'/blog', adminPath:'/admin', contactPath:'/contato',
   searchConsoleSite:'sc-domain:figueiramarketing.com.br',
   adsCustomerId:'9927463988', ga4PropertyId:'566333439',
   ga4MeasurementId:'G-SHF8RND8CG', gtmId:'GTM-MSTLCC2W',
