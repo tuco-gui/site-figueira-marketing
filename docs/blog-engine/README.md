@@ -2,7 +2,7 @@
 Referência funcional: site-consult-homologacao, api/consult/{generate-article,seo-gaps,optimize-seo,revise-article,autoblog}.js, consultBlogRepository.js e SitePostsAdmin.jsx. Não copiar registros, chaves, IDs ou conteúdo clínico.
 ## Operação
 - Núcleo em server/blog-engine; configuração institucional separada; adaptadores de dados e IA. Para cada cliente, configurar domínio, identidade, nicho, repositório, autorização e IDs próprios.
-- Blog público SSR, filtros, categorias, canonical, OG, BlogPosting, BreadcrumbList, 404 real e sitemap dinâmico. Rotas /blog, /blog/:slug e /blog-sitemap.xml. Painel /admin restrito aos administradores e equipe interna ativos.
+- Blog público SSR, filtros, categorias, canonical, OG, BlogPosting, BreadcrumbList, 404 real e sitemap dinâmico. Rotas /blog, /blog/:slug e /blog-sitemap.xml. Painel /admin restrito aos editores autorizados na tabela institucional de permissões.
 - Rascunho, revisão, otimização, publicação explicitamente confirmada pelo administrador. Agendamento somente gera conteúdo em revisão; nunca publica.
 - Pautas baseadas em lacunas Google Ads e Search Console, separadas de hipóteses editoriais. Sem métricas inventadas.
 - GA4 e GTM institucional, consentimento compartilhado, eventos blog_article_view, blog_article_read (75% e 30s), blog_cta_click, blog_category_select, além dos eventos existentes de CTA e rolagem. Sem PII.

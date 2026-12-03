@@ -13,10 +13,10 @@ export function createRepository(config,{fetcher=fetch,env=process.env}={}){
   if(!token)throw error(401,'Faça login no portal editorial.');
   const user=await request('/auth/v1/user',{token});
   if(!user?.id)throw error(401,'Sessão inválida.');
-  const rows=await request('/rest/v1/profiles?id=eq.'+encodeURIComponent(user.id)+'&select=platform_role,is_active,must_change_password',{token});
-  const profile=rows?.[0];
-  if(!profile||profile.is_active!==true||profile.must_change_password===true||!['admin','staff'].includes(profile.platform_role))throw error(403,'Acesso restrito à equipe interna ativa; conclua o primeiro acesso no portal.');
-  return {id:user.id,role:profile.platform_role};
+  const rows=await request('/rest/v1/figueira_institutional_blog_editors?user_id=eq.'+encodeURIComponent(user.id)+'&select=role,active',{token});
+  const editor=rows?.[0];
+  if(!editor||editor.active!==true||!['admin','staff'].includes(editor.role))throw error(403,'Acesso restrito aos editores institucionais autorizados.');
+  return {id:user.id,role:editor.role};
  }
  return {
   requireEditor,
