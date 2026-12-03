@@ -9,7 +9,7 @@ export function cleanArticle(config,body){
  if(!config.categories.some(c=>c.name===body.category))throw error(422,'Selecione uma categoria editorial válida.');
  if(!config.topicPattern.test([title,excerpt,...uniqueStrings(body.keywords)].join(' ')))throw error(422,'Artigo fora do escopo editorial.');
  if(/^#\s+/m.test(content))throw error(422,'Use H2/H3 no conteúdo: o H1 é o título da página.');
- return {title,slug,excerpt,content_markdown:content,category:body.category,seo_title:trim(body.seo_title,60)||trim(title,60),seo_description:trim(body.seo_description,160)||trim(excerpt,160),keywords:uniqueStrings(body.keywords),tags:uniqueStrings(body.tags),source_term:trim(body.source_term,160),source_type:['search_console','google_ads','editorial'].includes(body.source_type)?body.source_type:'editorial'};
+ return {title,slug,excerpt,content_markdown:content,category:body.category,seo_title:trim(body.seo_title,60)||trim(title,60),seo_description:trim(body.seo_description,160)||trim(excerpt,160),keywords:uniqueStrings(body.keywords),tags:uniqueStrings(body.tags),source_context:trim(body.source_context,4000),source_term:trim(body.source_term,160),source_type:['search_console','google_ads','editorial'].includes(body.source_type)?body.source_type:'editorial'};
 }
 export function selectOpportunities(config,{posts=[],organic=[],paid=[]}={}){
  const used=new Set(posts.flatMap(p=>[p.slug,p.title,p.source_term,...(p.keywords||[])]).map(normalize).filter(Boolean));

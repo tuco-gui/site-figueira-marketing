@@ -1,0 +1,8 @@
+import {escapeHtml as h} from './render.js';
+export function renderCoverSvg(title,category){
+ const text=String(title||'').slice(0,180).split(/\s+/);const lines=[];let line='';
+ for(const word of text){if(line&&(line+' '+word).length>35){lines.push(line);line=word;}else line+=(line?' ':'')+word;}if(line)lines.push(line);
+ const limited=lines.slice(0,5);if(lines.length>5)limited[4]=limited[4].slice(0,30)+'…';
+ const size=limited.length>3?48:55;const start=188+(5-limited.length)*18;
+ return '<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img"><title>'+h(title)+'</title><rect width="1200" height="630" fill="#111111"/><path d="M930 0H1200V630H1090L890 360Z" fill="#1e1e1e"/><circle cx="1050" cy="180" r="230" fill="none" stroke="#c4191f" stroke-opacity=".45" stroke-width="3"/><circle cx="1050" cy="180" r="166" fill="none" stroke="#c4191f" stroke-opacity=".2" stroke-width="2"/><rect width="18" height="630" fill="#C4191F"/><rect x="70" y="80" width="56" height="6" fill="#C4191F"/><text x="144" y="90" font-family="Arial,sans-serif" font-size="22" letter-spacing="3" fill="#ffffff">FIGUEIRA MARKETING</text><text x="70" y="145" font-family="Arial,sans-serif" font-size="22" fill="#e7b3b4">'+h(String(category||'Conhecimento').toUpperCase())+'</text><text x="70" y="'+start+'" fill="#ffffff" font-family="Arial,sans-serif" font-weight="bold" font-size="'+size+'">'+limited.map((s,i)=>'<tspan x="70" dy="'+(i?size*1.19:0)+'">'+h(s)+'</tspan>').join('')+'</text><path d="M70 553H1130" stroke="#555"/><text x="70" y="590" font-family="Arial,sans-serif" font-size="18" letter-spacing="2" fill="#e5e5e5">PROPÓSITO &amp; PERFORMANCE</text></svg>';
+}

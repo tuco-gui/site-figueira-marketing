@@ -1,5 +1,7 @@
 import {figueiraBlog as cfg} from '../../server/blog-engine/figueira-config.js';
 import {createRepository} from '../../server/blog-engine/adapters.js';
+import {validateCover} from '../../server/blog-engine/media.js';
+import {renderCoverSvg} from '../../server/blog-engine/cover.js';
 import {renderIndex,renderArticle,renderSitemap,renderError,renderAdmin} from '../../server/blog-engine/render.js';
 const repo=createRepository(cfg);
 const official=new Set(['www.figueiramarketing.com.br','figueiramarketing.com.br']);
@@ -21,6 +23,12 @@ export default async function handler(req,res){
    if(typeof q.slug!=='string'||!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(q.slug)||q.slug.length>110)return send(404,renderError(cfg,404),'text/html; charset=utf-8',true);
    const p=await repo.getPublic(q.slug);
    if(!p)return send(404,renderError(cfg,404),'text/html; charset=utf-8',true);
+   if(q.mode==='cover'){
+    res.setHeader('Content-Security-Policy',"default-src 'none'; style-src 'none'; sandbox");
+    res.setHeader('X-Content-Type-Options','nosniff');
+    try{const m=await repo.media(p.id);if(m){const v=validateCover(m);return send(200,Buffer.from(v.data_base64,'base64'),v.content_type);}}catch{ /* branded fallback */ }
+    return send(200,renderCoverSvg(p.title,p.category),'image/svg+xml; charset=utf-8');
+   }
    const related=await repo.listPublic();
    return send(200,renderArticle(cfg,p,related));
   }

@@ -31,6 +31,11 @@ export function createRepository(config,{fetcher=fetch,env=process.env}={}){
   async getPublic(slug){return (await request(endpoint+'?status=eq.published&slug=eq.'+encodeURIComponent(slug)+'&select='+publicFields+'&limit=1'))?.[0]||null;},
   async metricsSnapshot(token){const rows=await request('/rest/v1/figueira_institutional_blog_metrics?id=eq.latest&select=captured_at,payload',{token});return rows?.[0]||null;},
   listPrivate:token=>request(endpoint+'?select=*&order=updated_at.desc&limit=500',{token}),
+  async getPrivate(token,id){return (await request(endpoint+'?id=eq.'+encodeURIComponent(id)+'&select=*&limit=1',{token}))?.[0]||null;},
+  async media(id,token){return (await request('/rest/v1/figueira_institutional_blog_media?post_id=eq.'+encodeURIComponent(id)+'&select=content_type,data_base64,alt_text,provider&limit=1',{token}))?.[0]||null;},
+  async saveMedia(token,id,media){return (await request('/rest/v1/figueira_institutional_blog_media?on_conflict=post_id',{method:'POST',token,body:{post_id:id,...media,updated_at:new Date().toISOString()},prefer:'resolution=merge-duplicates,return=minimal'}));},
+  recentRuns:token=>request('/rest/v1/figueira_institutional_blog_runs?select=run_key,started_at,finished_at,status,detail,article_id&order=started_at.desc&limit=10',{token}),
+
   async save(token,article,id){
    const data={...article,status:'draft',published_at:null,updated_at:new Date().toISOString()};
    const result=await request(endpoint+(id?'?id=eq.'+encodeURIComponent(id)+'&status=in.(draft,review)':''),{method:id?'PATCH':'POST',token,body:data,prefer:'return=representation'});
@@ -47,7 +52,7 @@ export function createRepository(config,{fetcher=fetch,env=process.env}={}){
 export function createGoogleSources(config,{fetcher=fetch,env=process.env}={}){
  const date=d=>d.toISOString().slice(0,10);
  async function gateway(path,query){
-  const base=env.FIGUEIRA_INTEGRATIONS_API_URL,key=env.FIGUEIRA_INTEGRATIONS_API_KEY;
+  const base=env.FIGUEIRA_BLOG_INTEGRATIONS_API_URL,key=env.FIGUEIRA_BLOG_INTEGRATIONS_API_KEY;
   if(!base||!key)throw error(503,'Gateway de métricas não configurado.');
   const r=await fetcher(base.replace(/\/$/,'')+path+'?'+new URLSearchParams(query),{headers:{Authorization:'Bearer '+key},signal:AbortSignal.timeout(25000)});
   if(!r.ok)throw error(502,'Gateway HTTP '+r.status);
@@ -90,11 +95,22 @@ export function createGoogleSources(config,{fetcher=fetch,env=process.env}={}){
   }
  };
 }
+// Existing model provider in this institutional site deployment; no client IDs or client data.
 export async function requestAI(prompt,{env=process.env,fetcher=fetch}={}){
  const key=env.FIGUEIRA_BLOG_OPENAI_API_KEY;
- if(!key)throw error(503,'Provedor editorial institucional ainda não configurado.');
- const r=await fetcher('https://api.openai.com/v1/responses',{method:'POST',headers:{Authorization:'Bearer '+key,'Content-Type':'application/json'},body:JSON.stringify({model:env.FIGUEIRA_BLOG_OPENAI_MODEL||'gpt-4.1-mini',input:prompt,text:{format:{type:'json_object'}},max_output_tokens:4096}),signal:AbortSignal.timeout(90000)});
- if(!r.ok)throw error(502,'Provedor editorial HTTP '+r.status);
- const data=await r.json(), raw=(data.output||[]).flatMap(x=>x.content||[]).map(x=>x.text||'').join('');
- try{return JSON.parse(raw);}catch{throw error(502,'Resposta editorial inválida. Nenhum conteúdo publicado.');}
+ if(key){
+  const r=await fetcher('https://api.openai.com/v1/responses',{method:'POST',headers:{Authorization:'Bearer '+key,'Content-Type':'application/json'},body:JSON.stringify({model:env.FIGUEIRA_BLOG_OPENAI_MODEL||'gpt-4.1-mini',input:prompt,text:{format:{type:'json_object'}},max_output_tokens:4096}),signal:AbortSignal.timeout(90000)});
+  if(!r.ok)throw error(502,'Provedor editorial HTTP '+r.status);
+  const data=await r.json(), raw=(data.output||[]).flatMap(x=>x.content||[]).map(x=>x.text||'').join('');
+  try{return JSON.parse(raw);}catch{throw error(502,'Resposta editorial inválida. Nenhum conteúdo publicado.');}
+ }
+ const gemini=env.FIGUEIRA_BLOG_GEMINI_API_KEY||env.GEMINI_API_KEY;
+ if(!gemini)throw error(503,'Provedor editorial institucional ainda não configurado.');
+ const headers={'x-goog-api-key':gemini,'Content-Type':'application/json'};
+ const model=env.FIGUEIRA_BLOG_GEMINI_MODEL||env.GEMINI_MODEL||'gemini-2.5-flash';
+ if(!/^gemini-[a-z0-9.-]+$/i.test(model))throw error(503,'Modelo editorial inválido.');
+ const r=await fetcher('https://generativelanguage.googleapis.com/v1beta/models/'+model+':generateContent',{method:'POST',headers,body:JSON.stringify({contents:[{role:'user',parts:[{text:prompt}]}],generationConfig:{responseMimeType:'application/json',temperature:0.4,maxOutputTokens:8192}}),signal:AbortSignal.timeout(90000)});
+ if(!r.ok)throw error(502,'Gemini editorial HTTP '+r.status);
+ const d=await r.json(),raw=(d.candidates?.[0]?.content?.parts||[]).filter(p=>!p.thought).map(p=>p.text||'').join('');
+ try{return JSON.parse(raw.replace(/^\\s*`{3}(?:json)?\\s*/i,'').replace(/\\s*`{3}\\s*$/,''));}catch{throw error(502,'Resposta editorial inválida. Nenhum conteúdo publicado.');}
 }
