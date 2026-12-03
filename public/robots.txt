@@ -3,3 +3,4 @@ Allow: /
 Disallow: /api/
 
 Sitemap: https://www.figueiramarketing.com.br/sitemap.xml
+Sitemap: https://www.figueiramarketing.com.br/blog-sitemap.xml

@@ -1,0 +1,99 @@
+import {error} from './core.js';
+export function createRepository(config,{fetcher=fetch,env=process.env}={}){
+ function key(){const v=env[config.portalKeyEnv];if(!v)throw error(503,'Portal editorial institucional não configurado.');return v;}
+ async function request(path,{token,method='GET',body,prefer}={}){
+  const k=key();
+  const res=await fetcher(config.portalOrigin+path,{method,headers:{apikey:k,Authorization:'Bearer '+(token||k),'Content-Type':'application/json',...(prefer?{Prefer:prefer}:{})},...(body!==undefined?{body:JSON.stringify(body)}:{}),signal:AbortSignal.timeout(15000)});
+  if(!res.ok)throw error(res.status===401?401:res.status===403?403:res.status===409?409:502,res.status===409?'Já existe um artigo com esse slug.':res.status===401?'Sessão inválida ou expirada.':res.status===403?'Acesso negado.':'Falha ao acessar o repositório editorial.');
+  return res.status===204?null:res.json();
+ }
+ const endpoint='/rest/v1/'+config.table;
+ const publicFields='id,slug,title,excerpt,content_markdown,category,seo_title,seo_description,keywords,tags,published_at,updated_at';
+ async function requireEditor(token){
+  if(!token)throw error(401,'Faça login no portal editorial.');
+  const user=await request('/auth/v1/user',{token});
+  if(!user?.id)throw error(401,'Sessão inválida.');
+  const rows=await request('/rest/v1/profiles?id=eq.'+encodeURIComponent(user.id)+'&select=platform_role,is_active,must_change_password',{token});
+  const profile=rows?.[0];
+  if(!profile||profile.is_active!==true||profile.must_change_password===true||!['admin','staff'].includes(profile.platform_role))throw error(403,'Acesso restrito à equipe interna ativa; conclua o primeiro acesso no portal.');
+  return {id:user.id,role:profile.platform_role};
+ }
+ return {
+  requireEditor,
+  async login(email,password){
+   if(!email||!password)throw error(422,'Informe e-mail e senha do portal.');
+   const session=await request('/auth/v1/token?grant_type=password',{method:'POST',body:{email,password}});
+   const editor=await requireEditor(session.access_token);
+   return {token:session.access_token,role:editor.role};
+  },
+  async logout(token){await request('/auth/v1/logout',{token,method:'POST'});},
+  listPublic:()=>request(endpoint+'?status=eq.published&select='+publicFields+'&order=published_at.desc&limit=500'),
+  async getPublic(slug){return (await request(endpoint+'?status=eq.published&slug=eq.'+encodeURIComponent(slug)+'&select='+publicFields+'&limit=1'))?.[0]||null;},
+  listPrivate:token=>request(endpoint+'?select=*&order=updated_at.desc&limit=500',{token}),
+  async save(token,article,id){
+   const data={...article,status:'draft',published_at:null,updated_at:new Date().toISOString()};
+   const result=await request(endpoint+(id?'?id=eq.'+encodeURIComponent(id)+'&status=in.(draft,review)':''),{method:id?'PATCH':'POST',token,body:data,prefer:'return=representation'});
+   if(!result?.[0])throw error(409,'Artigo não encontrado ou está publicado. Retire da publicação antes de editar.');
+   return result[0];
+  },
+  async transition(token,id,from,to){
+   const result=await request(endpoint+'?id=eq.'+encodeURIComponent(id)+'&status=eq.'+from,{method:'PATCH',token,body:{status:to,published_at:to==='published'?new Date().toISOString():null,updated_at:new Date().toISOString()},prefer:'return=representation'});
+   if(!result?.[0])throw error(409,'Status do artigo mudou ou não existe. Atualize a lista.');
+   return result[0];
+  }
+ };
+}
+export function createGoogleSources(config,{fetcher=fetch,env=process.env}={}){
+ const date=d=>d.toISOString().slice(0,10);
+ async function gateway(path,query){
+  const base=env.FIGUEIRA_INTEGRATIONS_API_URL,key=env.FIGUEIRA_INTEGRATIONS_API_KEY;
+  if(!base||!key)throw error(503,'Gateway de métricas não configurado.');
+  const r=await fetcher(base.replace(/\/$/,'')+path+'?'+new URLSearchParams(query),{headers:{Authorization:'Bearer '+key},signal:AbortSignal.timeout(25000)});
+  if(!r.ok)throw error(502,'Gateway HTTP '+r.status);
+  return (await r.json()).data;
+ }
+ async function adsTerms(){
+  const prefix='FIGUEIRA_BLOG_GOOGLE_ADS_';
+  const values=['CLIENT_ID','CLIENT_SECRET','REFRESH_TOKEN','DEVELOPER_TOKEN'].map(k=>env[prefix+k]);
+  if(values.some(v=>!v))throw error(503,'Credencial institucional de termos de pesquisa não configurada.');
+  const [client_id,client_secret,refresh_token,developerToken]=values;
+  const auth=await fetcher('https://oauth2.googleapis.com/token',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams({client_id,client_secret,refresh_token,grant_type:'refresh_token'}),signal:AbortSignal.timeout(15000)});
+  if(!auth.ok)throw error(502,'OAuth Ads institucional HTTP '+auth.status);
+  const {access_token}=await auth.json();
+  const headers={Authorization:'Bearer '+access_token,'developer-token':developerToken,'Content-Type':'application/json'};
+  if(env[prefix+'LOGIN_CUSTOMER_ID'])headers['login-customer-id']=env[prefix+'LOGIN_CUSTOMER_ID'].replace(/-/g,'');
+  const version=env[prefix+'API_VERSION']||'v26';
+  if(!/^v\d+$/.test(version))throw error(503,'Versão Ads inválida.');
+  const response=await fetcher('https://googleads.googleapis.com/'+version+'/customers/'+config.adsCustomerId+'/googleAds:searchStream',{method:'POST',headers,body:JSON.stringify({query:'SELECT search_term_view.search_term, metrics.impressions, metrics.clicks, metrics.conversions, metrics.cost_micros FROM search_term_view WHERE segments.date DURING LAST_30_DAYS AND metrics.impressions > 0 ORDER BY metrics.clicks DESC LIMIT 200'}),signal:AbortSignal.timeout(25000)});
+  if(!response.ok)throw error(502,'Google Ads institucional HTTP '+response.status);
+  const json=await response.json();
+  return (Array.isArray(json)?json:[json]).flatMap(x=>x.results||[]).map(r=>({term:r.searchTermView?.searchTerm||'',impressions:Number(r.metrics?.impressions||0),clicks:Number(r.metrics?.clicks||0),conversions:Number(r.metrics?.conversions||0),costMicros:Number(r.metrics?.costMicros||0)}));
+ }
+ return {
+  async read(){
+   const end=new Date();end.setUTCDate(end.getUTCDate()-3);
+   const start=new Date(end);start.setUTCDate(start.getUTCDate()-27);
+   const period={start:date(start),end:date(end)};
+   const query={start_date:period.start,end_date:period.end,limit:'250'};
+   const [gsc,ads,ga4]=await Promise.allSettled([
+    gateway('/v1/search-console/queries',{...query,site_url:config.searchConsoleSite,dimensions:'query'}),
+    adsTerms(),
+    gateway('/v1/ga4/report',{...query,property_id:config.ga4PropertyId,dimensions:'eventName',metrics:'eventCount'})
+   ]);
+   const organic=gsc.status==='fulfilled'&&Array.isArray(gsc.value?.rows)?gsc.value.rows:[];
+   return {period,organic,paid:ads.status==='fulfilled'?ads.value:[],ga4:ga4.status==='fulfilled'&&Array.isArray(ga4.value?.rows)?ga4.value.rows:[],sourceStatus:{
+    search_console:gsc.status==='fulfilled'&&Array.isArray(gsc.value?.rows)?'ok':gsc.status==='rejected'?gsc.reason.message:'Resposta inválida',
+    google_ads:ads.status==='fulfilled'?'ok':ads.reason.message,
+    analytics:ga4.status==='fulfilled'&&Array.isArray(ga4.value?.rows)?'ok':ga4.status==='rejected'?ga4.reason.message:'Resposta inválida'
+   }};
+  }
+ };
+}
+export async function requestAI(prompt,{env=process.env,fetcher=fetch}={}){
+ const key=env.FIGUEIRA_BLOG_OPENAI_API_KEY;
+ if(!key)throw error(503,'Provedor editorial institucional ainda não configurado.');
+ const r=await fetcher('https://api.openai.com/v1/responses',{method:'POST',headers:{Authorization:'Bearer '+key,'Content-Type':'application/json'},body:JSON.stringify({model:env.FIGUEIRA_BLOG_OPENAI_MODEL||'gpt-4.1-mini',input:prompt,text:{format:{type:'json_object'}},max_output_tokens:4096}),signal:AbortSignal.timeout(90000)});
+ if(!r.ok)throw error(502,'Provedor editorial HTTP '+r.status);
+ const data=await r.json(), raw=(data.output||[]).flatMap(x=>x.content||[]).map(x=>x.text||'').join('');
+ try{return JSON.parse(raw);}catch{throw error(502,'Resposta editorial inválida. Nenhum conteúdo publicado.');}
+}

@@ -134,6 +134,7 @@ export default function Navbar() {
                 Cases
                 <span className="absolute left-4 right-4 bottom-0 h-px bg-[#C4191F] scale-x-0 group-hover:scale-x-100 transition-transform origin-left" />
               </Link>
+              <a href="/blog" className="relative px-4 py-2 text-sm font-medium text-foreground/70 hover:text-foreground">Blog</a>
               <Link to="/sobre" className="relative px-4 py-2 text-sm font-medium text-foreground/70 hover:text-foreground group">
                 Sobre
                 <span className="absolute left-4 right-4 bottom-0 h-px bg-[#C4191F] scale-x-0 group-hover:scale-x-100 transition-transform origin-left" />
@@ -166,6 +167,7 @@ export default function Navbar() {
               <Link to="/" className="block py-4 text-2xl font-display font-black border-b border-white/10">Home</Link>
               <Link to="/stack-digital" className="block py-4 text-2xl font-display font-black border-b border-white/10">Stack Digital</Link>
               <Link to="/cases" className="block py-4 text-2xl font-display font-black border-b border-white/10">Cases</Link>
+              <a href="/blog" className="block py-4 text-2xl font-display font-black border-b border-white/10">Blog</a>
               <Link to="/sobre" className="block py-4 text-2xl font-display font-black border-b border-white/10">Sobre</Link>
               <div className="pt-8">
                 <div className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#C4191F] mb-5">Soluções</div>

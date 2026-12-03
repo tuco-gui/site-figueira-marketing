@@ -105,9 +105,98 @@
           "value": "noindex, nofollow"
         }
       ]
+    },
+    {
+      "source": "/admin/blog",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
     }
   ],
   "rewrites": [
+    {
+      "source": "/blog-sitemap.xml",
+      "destination": "/api/institutional/blog-public?mode=sitemap",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.figueiramarketing.com.br"
+        }
+      ]
+    },
+    {
+      "source": "/blog-sitemap.xml",
+      "destination": "/api/institutional/blog-public?mode=sitemap",
+      "has": [
+        {
+          "type": "host",
+          "value": "figueiramarketing.com.br"
+        }
+      ]
+    },
+    {
+      "source": "/admin/blog",
+      "destination": "/api/institutional/blog-public?mode=admin",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.figueiramarketing.com.br"
+        }
+      ]
+    },
+    {
+      "source": "/admin/blog",
+      "destination": "/api/institutional/blog-public?mode=admin",
+      "has": [
+        {
+          "type": "host",
+          "value": "figueiramarketing.com.br"
+        }
+      ]
+    },
+    {
+      "source": "/blog",
+      "destination": "/api/institutional/blog-public",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.figueiramarketing.com.br"
+        }
+      ]
+    },
+    {
+      "source": "/blog",
+      "destination": "/api/institutional/blog-public",
+      "has": [
+        {
+          "type": "host",
+          "value": "figueiramarketing.com.br"
+        }
+      ]
+    },
+    {
+      "source": "/blog/:slug",
+      "destination": "/api/institutional/blog-public?slug=:slug",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.figueiramarketing.com.br"
+        }
+      ]
+    },
+    {
+      "source": "/blog/:slug",
+      "destination": "/api/institutional/blog-public?slug=:slug",
+      "has": [
+        {
+          "type": "host",
+          "value": "figueiramarketing.com.br"
+        }
+      ]
+    },
     {
       "source": "/api/meta/whatsapp-webhook",
       "destination": "/api/meta/whatsapp-webhook"
