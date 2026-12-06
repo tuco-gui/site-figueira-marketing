@@ -23,7 +23,8 @@ Deno.serve(async(req)=>{
   }
   if(p.action!=='save')return json(400,{error:'Ação não permitida'});
   const a=p.article||{}, str=(s:unknown,max:number)=>String(s??'').trim().slice(0,max);
-  const category=str(a.category,100), title=str(a.title,180), slug=str(a.slug,110), excerpt=str(a.excerpt,700), content=str(a.content_markdown,30000);
+  const category=str(a.category,100), title=str(a.title,180), slug=str(a.slug,110), excerpt=str(a.excerpt,700), content=String(a.content_markdown??'').trim();
+  if(content.length>35000)return json(422,{error:'O conteúdo deve ter até 35.000 caracteres.'});
   const source_type=str(a.source_type,40),source_term=str(a.source_term,160);
   const categories=['Growth Marketing','SEO e Sites','Mídia Paga','CRM e Vendas','Automação e IA','Dados e BI','Gestão e Propósito'];
   if(!categories.includes(category)||!title||!excerpt||content.length<100||!/^([a-z0-9]+-)*[a-z0-9]+$/.test(slug)||/^#\s+/m.test(content)||!['google_ads','search_console'].includes(source_type)||!source_term)return json(422,{error:'Rascunho inválido'});

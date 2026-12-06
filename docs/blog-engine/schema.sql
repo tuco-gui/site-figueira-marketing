@@ -6,7 +6,7 @@ create table public.figueira_institutional_blog_posts (
  slug text unique not null check (slug ~ '^[a-z0-9]+(-[a-z0-9]+)*$' and length(slug)<=110),
  title text not null check(length(title) between 1 and 180),
  excerpt text not null check(length(excerpt) between 1 and 700),
- content_markdown text not null check(length(content_markdown) between 100 and 30000),
+ content_markdown text not null check(length(content_markdown) between 100 and 35000),
  category text not null,
  seo_title text not null check(length(seo_title) between 1 and 60),
  seo_description text not null check(length(seo_description) between 1 and 160),

@@ -4,7 +4,8 @@ export const trim=(value,max)=>String(value??'').trim().slice(0,max);
 export const normalize=value=>slugify(value).replace(/-/g,' ');
 export const uniqueStrings=(value,max=15)=>Array.isArray(value)?[...new Set(value.map(v=>trim(v,90)).filter(Boolean))].slice(0,max):[];
 export function cleanArticle(config,body){
- const title=trim(body.title,180), slug=slugify(body.slug||title), content=trim(body.content_markdown,30000), excerpt=trim(body.excerpt,700);
+ const title=trim(body.title,180), slug=slugify(body.slug||title), content=String(body.content_markdown??'').trim(), excerpt=trim(body.excerpt,700);
+ if(content.length>35000)throw error(422,'O conteúdo deve ter até 35.000 caracteres.');
  if(!title||!slug||!excerpt||content.length<100)throw error(422,'Informe título, resumo e artigo com pelo menos 100 caracteres.');
  if(!config.categories.some(c=>c.name===body.category))throw error(422,'Selecione uma categoria editorial válida.');
  if(!config.topicPattern.test([title,excerpt,...uniqueStrings(body.keywords)].join(' ')))throw error(422,'Artigo fora do escopo editorial.');
