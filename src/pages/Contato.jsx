@@ -9,7 +9,7 @@ import { Mail, Phone, MapPin, CheckCircle } from "lucide-react";
 
 /** @typedef {Window & {__figueiraConsentReady?: boolean, dataLayer?: Array<{event: string}>}} TrackingWindow */
 export default function Contato() {
-  const trackingWindow = /** @type {TrackingWindow} */ (window);
+  const trackingWindow = /** @type {TrackingWindow | undefined} */ (typeof window === "undefined" ? undefined : window);
   const [submitted, setSubmitted] = useState(false);
   const [revenue, setRevenue] = useState("");
 
@@ -21,19 +21,19 @@ export default function Contato() {
   const completed = useRef(false);
   const abandoned = useRef(false);
   const track = (event) => {
-    if (trackingWindow.__figueiraConsentReady) trackingWindow.dataLayer?.push({event});
+    if (trackingWindow?.__figueiraConsentReady) trackingWindow?.dataLayer?.push({event});
   };
   const start = () => {
-    if (!started.current && trackingWindow.__figueiraConsentReady) {
+    if (!started.current && trackingWindow?.__figueiraConsentReady) {
       started.current = true;
       track("figueira_form_start");
     }
   };
   useEffect(() => {
     const leave = () => {
-      if (started.current && !completed.current && !abandoned.current && trackingWindow.__figueiraConsentReady) {
+      if (started.current && !completed.current && !abandoned.current && trackingWindow?.__figueiraConsentReady) {
         abandoned.current = true;
-        trackingWindow.dataLayer?.push({event:"figueira_form_abandon"});
+        trackingWindow?.dataLayer?.push({event:"figueira_form_abandon"});
       }
     };
     window.addEventListener("pagehide",leave);
@@ -138,7 +138,7 @@ export default function Contato() {
                   <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" className="mt-6 rounded-lg bg-accent text-accent-foreground px-6 py-3 font-semibold">Continuar no WhatsApp</a>
                 </div>
               ) : (
-                <form onSubmit={handleSubmit} onChange={start} className="p-8 rounded-2xl border border-border bg-white shadow-sm space-y-5">
+                <form method="post" onSubmit={handleSubmit} onChange={start} className="p-8 rounded-2xl border border-border bg-white shadow-sm space-y-5">
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div className="space-y-2">
                       <Label htmlFor="name">Nome completo</Label>
@@ -186,7 +186,7 @@ export default function Contato() {
                   {error && <div role="alert" className="text-red-700 text-sm">{error} <a className="underline font-medium" href={whatsappUrl} target="_blank" rel="noopener noreferrer">Falar diretamente pelo WhatsApp</a></div>}
                   <p className="text-xs text-muted-foreground">Usaremos seus dados para responder ao seu contato. Consulte nossa <a href="/politica-de-privacidade" className="underline">Política de Privacidade</a>.</p>
                   <Button
-                    disabled={saving}
+                    disabled={saving || typeof window === "undefined"}
                     type="submit"
                     className="w-full bg-accent text-accent-foreground hover:opacity-90 transition-opacity py-3 text-base font-semibold"
                   >
