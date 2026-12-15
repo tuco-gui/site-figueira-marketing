@@ -16,9 +16,10 @@ async function readMetrics(token){
 const tokenOf=req=>String(req.headers.authorization||'').match(/^Bearer (.+)$/i)?.[1]||'';
 const hostOf=req=>String(req.headers.host||'').toLowerCase().split(':')[0];
 const acceptedHosts=new Set(['www.figueiramarketing.com.br','figueiramarketing.com.br']);
+const hostOk=h=>acceptedHosts.has(h)||(process.env.VERCEL_ENV==='preview'&&/^site-figueira-marketing-[a-z0-9-]+\.vercel\.app$/.test(h));
 export default async function handler(req,res){
  if(req.method!=='POST')return respond(res,405,{error:'Método não permitido.'});
- if(!acceptedHosts.has(hostOf(req))||req.headers.origin!==('https://'+hostOf(req)))return respond(res,403,{error:'Origem não autorizada.'});
+ if(!hostOk(hostOf(req))||req.headers.origin!==('https://'+hostOf(req)))return respond(res,403,{error:'Origem não autorizada.'});
  try{
   const b=req.body||{}, action=b.action, token=tokenOf(req);
   if(JSON.stringify(b).length>100000)throw error(413,'Solicitação muito grande.');

@@ -25,7 +25,7 @@
  }
  function node(tag,text,cls){const e=document.createElement(tag);if(cls)e.className=cls;if(text!==undefined)e.textContent=text;return e;}
  async function load(){
-  const d=await api('list');role=d.role;posts=d.posts;const root=$('editor-list');root.replaceChildren();
+  const d=await api('list');d.posts=d.posts.filter(p=>!String(p.slug||'').startsWith('config-motor-'));role=d.role;posts=d.posts;const root=$('editor-list');root.replaceChildren();
   if(!d.posts.length)root.append(node('p','Nenhum artigo cadastrado.'));
   for(const p of d.posts){const row=node('div',undefined,'editor-item'),b=node('button',p.title);b.type='button';b.addEventListener('click',()=>display(p));row.append(b,node('div',p.status,'small'));root.append(row);}
  }
@@ -89,4 +89,5 @@
   if(action==='revise'){const d=await api('revise',{article:article(),instruction:form.elements.instruction.value});for(const k of fields)set(k,d.article[k]);say('Versão revisada no editor. Salve apenas se estiver correta.');return;}
   if(['review','publish','withdraw'].includes(action)){if(!current?.id)throw Error('Salve o rascunho primeiro.');const confirmAction=action==='review'||confirm(action==='publish'?'Confirma que revisou e aprovou a publicação deste artigo no domínio oficial?':'Confirma retirar este artigo do ar?');if(!confirmAction){say('Operação cancelada.');return;}if(action==='review'){const saved=await api('save',{id:current.id,article:article()});current=saved.post;}const d=await api(action,{id:current.id,confirm:confirmAction});display(d.post);await load();say(action==='publish'?'Publicação efetuada.':action==='withdraw'?'Artigo retirado do ar.':'Enviado para revisão.');}
  });});
+ window.FigueiraEditor={token:()=>token,load,display,say};
 })();

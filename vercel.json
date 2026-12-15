@@ -210,6 +210,10 @@
     {
       "path": "/api/consult/reports?source=sync",
       "schedule": "15 9 * * *"
+    },
+    {
+      "path": "/api/institutional/blog-autoblog",
+      "schedule": "0 12 * * 1,3,5"
     }
   ]
 }
