@@ -85,6 +85,11 @@
       "source": "/consult/engenharia-clinica/equipamentos/termodesinfectora-estufa",
       "destination": "/consult/engenharia-clinica/equipamentos/termodesinfectora",
       "permanent": true
+    },
+    {
+      "source": "/blog/editor",
+      "destination": "/admin",
+      "permanent": false
     }
   ],
   "headers": [
@@ -111,7 +116,11 @@
       "headers": [
         {
           "key": "X-Robots-Tag",
-          "value": "noindex, nofollow"
+          "value": "noindex, nofollow, noarchive"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "private, no-store"
         }
       ]
     }
@@ -139,7 +148,7 @@
     },
     {
       "source": "/admin",
-      "destination": "/api/institutional/blog-public?mode=admin",
+      "destination": "/admin.html",
       "has": [
         {
           "type": "host",
@@ -149,7 +158,7 @@
     },
     {
       "source": "/admin",
-      "destination": "/api/institutional/blog-public?mode=admin",
+      "destination": "/admin.html",
       "has": [
         {
           "type": "host",
@@ -194,6 +203,46 @@
         {
           "type": "host",
           "value": "figueiramarketing.com.br"
+        }
+      ]
+    },
+    {
+      "source": "/admin",
+      "destination": "/admin.html",
+      "has": [
+        {
+          "type": "host",
+          "value": "site-figueira-marketing(.*)\\.vercel\\.app"
+        }
+      ]
+    },
+    {
+      "source": "/blog-sitemap.xml",
+      "destination": "/api/institutional/blog-public?mode=sitemap",
+      "has": [
+        {
+          "type": "host",
+          "value": "site-figueira-marketing(.*)\\.vercel\\.app"
+        }
+      ]
+    },
+    {
+      "source": "/blog",
+      "destination": "/api/institutional/blog-public",
+      "has": [
+        {
+          "type": "host",
+          "value": "site-figueira-marketing(.*)\\.vercel\\.app"
+        }
+      ]
+    },
+    {
+      "source": "/blog/:slug",
+      "destination": "/api/institutional/blog-public?slug=:slug",
+      "has": [
+        {
+          "type": "host",
+          "value": "site-figueira-marketing(.*)\\.vercel\\.app"
         }
       ]
     },
@@ -212,7 +261,7 @@
       "schedule": "15 9 * * *"
     },
     {
-      "path": "/api/institutional/blog-cron",
+      "path": "/api/figueira-admin/autoblog",
       "schedule": "0 12 * * 1,3,5"
     }
   ]

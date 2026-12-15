@@ -3,6 +3,7 @@ export const figueiraBlog = Object.freeze({
   origin:'https://www.figueiramarketing.com.br',
   portalOrigin:'https://jinhjdvrjvmammumbacz.supabase.co',
   table:'figueira_institutional_blog_posts',
+  siteClientId:'5f1d2a64-8a7e-4c1b-9d0e-6b1f0c3e7a11', siteProjectId:'9c3b7e52-41d8-4f6a-8a25-d2e6b4f1c733',
   portalKeyEnv:'FIGUEIRA_PORTAL_ANON_KEY',
   blogPath:'/blog', adminPath:'/admin', contactPath:'/contato',
   searchConsoleSite:'sc-domain:figueiramarketing.com.br',

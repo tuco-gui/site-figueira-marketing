@@ -8,6 +8,10 @@ export function createRepository(config,{fetcher=fetch,env=process.env}={}){
   return res.status===204?null:res.json();
  }
  const endpoint='/rest/v1/'+config.table;
+ const useSite=()=>env.FIGUEIRA_BLOG_SOURCE!=='legacy'&&Boolean(config.siteClientId);
+ const siteFields='id,slug,title,excerpt,content_markdown,category,seo_title,seo_description,published_at,updated_at,cover_url,metadata';
+ const sitePath=()=>'/rest/v1/site_posts?client_id=eq.'+config.siteClientId+'&project_id=eq.'+config.siteProjectId+'&status=eq.published&is_public=eq.true&select='+siteFields;
+ const fromSite=r=>r?{id:r.metadata?.legacy_id||r.id,slug:r.slug,title:r.title,excerpt:r.excerpt||'',content_markdown:r.content_markdown||'',category:r.category||'',seo_title:r.seo_title||r.title,seo_description:r.seo_description||r.excerpt||'',keywords:Array.isArray(r.metadata?.keywords)?r.metadata.keywords:[],tags:Array.isArray(r.metadata?.tags)?r.metadata.tags:[],published_at:r.published_at,updated_at:r.updated_at,cover_url:r.cover_url||null}:null;
  const publicFields='id,slug,title,excerpt,content_markdown,category,seo_title,seo_description,keywords,tags,published_at,updated_at';
  async function requireEditor(token){
   if(!token)throw error(401,'Faça login no portal editorial.');
@@ -27,8 +31,12 @@ export function createRepository(config,{fetcher=fetch,env=process.env}={}){
    return {token:session.access_token,role:editor.role};
   },
   async logout(token){await request('/auth/v1/logout',{token,method:'POST'});},
-  listPublic:()=>request(endpoint+'?status=eq.published&select='+publicFields+'&order=published_at.desc&limit=500'),
-  async getPublic(slug){return (await request(endpoint+'?status=eq.published&slug=eq.'+encodeURIComponent(slug)+'&select='+publicFields+'&limit=1'))?.[0]||null;},
+  // Leitura publica: por padrao vem de site_posts (admin padrao, igual a Consult). FIGUEIRA_BLOG_SOURCE=legacy volta para a tabela antiga.
+  listPublic:()=>useSite()?request(sitePath()+'&order=published_at.desc&limit=500').then(rows=>rows.map(fromSite)):request(endpoint+'?status=eq.published&select='+publicFields+'&order=published_at.desc&limit=500'),
+  async getPublic(slug){
+   if(useSite())return fromSite((await request(sitePath()+'&slug=eq.'+encodeURIComponent(slug)+'&limit=1'))?.[0]);
+   return (await request(endpoint+'?status=eq.published&slug=eq.'+encodeURIComponent(slug)+'&select='+publicFields+'&limit=1'))?.[0]||null;
+  },
   async metricsSnapshot(token){const rows=await request('/rest/v1/figueira_institutional_blog_metrics?id=eq.latest&select=captured_at,payload',{token});return rows?.[0]||null;},
   listPrivate:token=>request(endpoint+'?select=*&order=updated_at.desc&limit=500',{token}),
   async getPrivate(token,id){return (await request(endpoint+'?id=eq.'+encodeURIComponent(id)+'&select=*&limit=1',{token}))?.[0]||null;},
