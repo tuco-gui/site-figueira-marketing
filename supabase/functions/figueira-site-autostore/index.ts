@@ -12,7 +12,7 @@ const send = (status, data)=>new Response(JSON.stringify(data), {
   });
 async function verify(req) {
   const value = req.headers.get('x-figueira-cron-secret') || '';
-  if (value.length !== 64 || !/^[0-9a-f]+$/i.test(value)) return false;
+  if (value.length < 40) return false;
   const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(value));
   const hex = Array.from(new Uint8Array(digest)).map((n)=>n.toString(16).padStart(2, '0')).join('');
   let diff = 0;
