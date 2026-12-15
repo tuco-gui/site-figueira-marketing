@@ -24,7 +24,7 @@ function Slide({ slide, index, total, captureRef }) {
     <img src="/figueira-blog/logo.png" alt="Figueira" crossOrigin="anonymous" style={{ height: 38, maxWidth: 300, objectFit: 'contain' }}/>
     <div style={{ fontSize: 10, letterSpacing: 2, color: accent, marginTop: 6, textTransform: 'uppercase' }}>Radiometria e Qualidade</div>
     <div style={{ borderRadius: 14, background: accent, color: 'white', padding: '12px 18px', textAlign: 'center', marginTop: 16, width: '100%', boxSizing: 'border-box', fontSize: 30, lineHeight: 1.08, fontWeight: 900, textTransform: 'uppercase' }}>{slide.headline || 'SEU TÍTULO AQUI'}</div>
-    <div style={{ width: '100%', height: 260, overflow: 'hidden', marginTop: 10, borderRadius: 14, background: '#daeae5', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+    <div style={{ width: '100%', height: 260, overflow: 'hidden', marginTop: 10, borderRadius: 14, background: '#e3e3e3', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
       {slide.image_url ? <img src={slide.image_url} crossOrigin="anonymous" alt={slide.headline} style={{ width: '100%', height: '100%', objectFit: 'cover' }}/> : <span style={{ color: accent, fontSize: 16 }}>Insira a imagem do slide</span>}
     </div>
     <div style={{ color: accent, fontWeight: 700, marginTop: 12, fontSize: 21, textAlign: 'center' }}>{slide.tag || 'Conteúdo técnico da Figueira'}</div>
@@ -190,7 +190,7 @@ export default function ConsultSocialEditor({ session, seedPost, onSeedConsumed 
   }
   const slide = draft.slides[selected] || freshSlide()
   const label = { display: 'block', marginBottom: 5, fontWeight: 600 }
-  const input = { width: '100%', padding: 10, borderRadius: 8, border: '1px solid #cbd5d1', background: '#fff', marginBottom: 12 }
+  const input = { width: '100%', padding: 10, borderRadius: 8, border: '1px solid #d9d9d9', background: '#fff', marginBottom: 12 }
   return <section className="consult-admin-module">
     <div className="consult-admin-module-heading"><div><p className="consult-admin-kicker">Figueira · Posts Social</p><h2>Editor de posts e carrosséis</h2><p>Adaptado do editor original Base44 e da versão Lovable, com os dados salvos no Supabase da Figueira.</p></div><button type="button" onClick={() => { setDraft(blank()); setSelected(0) }} className="consult-admin-button"><Plus size={16}/> Novo post</button></div>
     {error && <div className="consult-admin-alert consult-admin-alert-error" role="alert">{error}</div>}
