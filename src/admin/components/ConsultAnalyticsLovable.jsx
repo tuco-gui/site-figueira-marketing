@@ -46,7 +46,7 @@ export default function ConsultAnalyticsLovable({session}){
    ['Tempo médio',total?dur(total.avgSessionDuration):'—',Clock,'pink'],
  ]
  return <section className="lovable-report">
-   <div className="lovable-report-heading"><div><h2><Activity size={20}/> Google Analytics 4</h2><p>Figueira (559383890) · Período: {data?.window?.startDate||'—'} a {data?.window?.endDate||'—'}</p></div><div className="lovable-report-actions"><select value={days} onChange={e=>setDays(Number(e.target.value))}><option value={7}>Últimos 7 dias</option><option value={30}>Últimos 30 dias</option><option value={90}>Últimos 90 dias</option></select><button type="button" onClick={load} disabled={loading}><RefreshCw size={15}/> Atualizar</button></div></div>
+   <div className="lovable-report-heading"><div><h2><Activity size={20}/> Google Analytics 4</h2><p>Figueira (566333439) · Período: {data?.window?.startDate||'—'} a {data?.window?.endDate||'—'}</p></div><div className="lovable-report-actions"><select value={days} onChange={e=>setDays(Number(e.target.value))}><option value={7}>Últimos 7 dias</option><option value={30}>Últimos 30 dias</option><option value={90}>Últimos 90 dias</option></select><button type="button" onClick={load} disabled={loading}><RefreshCw size={15}/> Atualizar</button></div></div>
    {data?.historicalSources?.ga4 && <p className="consult-admin-info" role="status">Dados históricos salvos no Supabase: {data.historicalSources.ga4.startDate} a {data.historicalSources.ga4.endDate}. A consulta atual ainda não foi sincronizada.</p>}
    {error&&<p className="consult-admin-alert consult-admin-alert-error">{error}</p>}
    {ga?.status==='unavailable'&&<p className="lovable-inline-warning">Analytics indisponível: {ga.error||'não foi possível obter métricas desta propriedade.'}</p>}
@@ -58,7 +58,7 @@ export default function ConsultAnalyticsLovable({session}){
        <Card title="Fontes de tráfego">{chartSources.length?<ResponsiveContainer width="100%" height={300}><BarChart layout="vertical" data={chartSources}><CartesianGrid strokeDasharray="3 3" horizontal={false}/><XAxis type="number" tick={{fontSize:10}}/><YAxis type="category" dataKey="name" width={112} tick={{fontSize:10}}/><Tooltip/><Bar dataKey="sessions" name="Sessões" fill="#1e40af" radius={[0,4,4,0]}/></BarChart></ResponsiveContainer>:<p className="lovable-empty">Fontes indisponíveis neste período.</p>}</Card>
      </div>
      <Card title="Canais de aquisição"><div className="lovable-table-wrap"><table><thead><tr><th>Canal</th><th>Sessões</th></tr></thead><tbody>{channels.map((r,i)=><tr key={i}><td>{r.key}</td><td>{n(r.sessions)}</td></tr>)}</tbody></table></div>{!channels.length&&<p className="lovable-empty">Canais indisponíveis neste período.</p>}</Card>
-     <small className="lovable-source-note">Fonte: Google Analytics 4, propriedade 559383890. A série usa dias individuais, não agregações mensais.</small>
+     <small className="lovable-source-note">Fonte: Google Analytics 4, propriedade 566333439. A série usa dias individuais, não agregações mensais.</small>
    </>}
  </section>
 }

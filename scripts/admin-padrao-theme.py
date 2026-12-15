@@ -32,7 +32,7 @@ def theme_text(s):
     s = re.sub(r'rgba\((24,66,59|16,52,47|5,55,44|25,60,53|2,42,40),', 'rgba(0,0,0,', s)
     s = s.replace('Consult Radiometria e Qualidade S/S', 'Figueira Marketing').replace('Consult Radiometria e Qualidade', 'Figueira Marketing')
     s = s.replace('VITE_SUPABASE_PUBLISHABLE_KEY', 'VITE_ADMIN_SUPABASE_PUBLISHABLE_KEY').replace('VITE_SUPABASE_URL', 'VITE_ADMIN_SUPABASE_URL')
-    s = s.replace('consult.med.br', 'figueiramarketing.com.br')
+    s = s.replace('559383890', '566333439').replace('consult.med.br', 'figueiramarketing.com.br')
     s = s.replace('/consult/logo-oficial.png', '/figueira-blog/logo.png').replace('/consult/logo-simbolo-oficial.png', '/figueira-blog/logo.png')
     s = s.replace("'consult-social'", "'figueira-social'").replace('/consult-social/', '/figueira-social/')
     s = s.replace("/functions/v1/consult-users", "/functions/v1/figueira-admin-users")
