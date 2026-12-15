@@ -1,0 +1,514 @@
+.consult-admin-auth{min-height:100vh;display:grid;place-items:center;background:#111111;padding:24px}.consult-admin-auth-card{width:min(100%,460px);border-radius:24px;background:#fff;padding:32px;box-shadow:0 24px 80px rgba(0,0,0,.25)}.consult-admin-auth-card h1{margin-top:12px;color:#111111;font-size:clamp(2rem,5vw,3rem);font-weight:900;letter-spacing:-.045em;line-height:1}.consult-admin-auth-card>p:not(.consult-admin-kicker){margin-top:14px;color:#6b6b6b;line-height:1.7}.consult-admin-kicker{font-size:10px;font-weight:900;letter-spacing:.24em;text-transform:uppercase;color:#c4191f}.consult-admin-label{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:7px;color:#3d3d3d;font-size:11px;font-weight:900;text-transform:uppercase;letter-spacing:.1em}.consult-admin-label small{font-size:10px;color:#8a8a8a;font-weight:700;letter-spacing:0;text-transform:none}.consult-admin-input{width:100%;border:1px solid #e3e3e3;border-radius:10px;background:#fbfefd;padding:11px 12px;color:#1c1c1c;outline:none;transition:border-color .2s,box-shadow .2s}.consult-admin-input:focus{border-color:#c4191f;box-shadow:0 0 0 3px rgba(196,25,31,.12)}.consult-admin-input:disabled{cursor:not-allowed;background:#f2f7f5;color:#8a8a8a}.consult-admin-button{display:inline-flex;min-height:42px;align-items:center;justify-content:center;gap:7px;border:1px solid #e3e3e3;border-radius:10px;background:#fff;padding:0 14px;color:#111111;font-size:13px;font-weight:900;transition:background .2s,border-color .2s,transform .2s}.consult-admin-button:hover:not(:disabled){transform:translateY(-1px);border-color:#c4191f}.consult-admin-button:disabled{cursor:wait;opacity:.55}.consult-admin-button-primary{border-color:#111111;background:#111111;color:#fff}.consult-admin-button-danger{border-color:#efc5c5;background:#fff7f7;color:#a22}.consult-admin-alert{border:1px solid #e3e3e3;border-radius:12px;background:#f6f6f6;padding:12px 14px;color:#3d3d3d;font-size:13px;font-weight:700;line-height:1.5}.consult-admin-alert-error{border-color:#efb7b9;background:#fff5f5;color:#a22}.consult-admin-alert-ok{border-color:#b9e2c9;background:#f1fbf5;color:#08783a}.consult-admin-global-error{position:fixed;bottom:20px;left:20px;right:20px;margin:auto;width:min(100% - 40px,640px);border-radius:12px;background:#fff5f5;padding:12px 14px;color:#a22;text-align:center;font-weight:700}.consult-admin-header-link{display:inline-flex;min-height:40px;align-items:center;gap:7px;border:1px solid rgba(255,255,255,.24);border-radius:10px;padding:0 13px;color:#fff;font-size:13px;font-weight:800}.consult-admin-header-link:hover{border-color:#ffb3b5;color:#ffb3b5}@media (max-width:640px){.consult-admin-auth-card{padding:24px}.consult-admin-editor{overflow-wrap:anywhere}}
+.consult-admin-app{min-height:100vh;background:#f6f6f6;color:#173f3c}.consult-admin-topbar{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:18px clamp(18px,4vw,48px);background:#111111;color:#fff;border-bottom:1px solid #0c6f68}.consult-admin-topbar h1{margin:3px 0 0;font-size:22px;font-weight:900;letter-spacing:-.03em}.consult-admin-top-actions{display:flex;flex-wrap:wrap;gap:8px}.consult-admin-layout{display:grid;grid-template-columns:248px minmax(0,1fr);max-width:1600px;margin:0 auto;min-height:calc(100vh - 81px)}.consult-admin-sidebar{padding:20px 12px;border-right:1px solid #e3e3e3;background:#fff}.consult-admin-side-title{padding:0 12px 10px;color:#8a8a8a;font-size:10px;font-weight:900;letter-spacing:.18em;text-transform:uppercase}.consult-admin-sidebar nav{display:grid;gap:3px}.consult-admin-nav-item{display:flex;align-items:center;gap:11px;width:100%;padding:10px 12px;border:0;border-radius:7px;background:transparent;color:#466663;text-align:left;font-size:13px;font-weight:700;cursor:pointer;transition:background .15s,color .15s}.consult-admin-nav-item:hover{background:#f6f6f6;color:#111111}.consult-admin-nav-item.is-active{background:#e6f3ef;color:#111111;box-shadow:inset 3px 0 #c4191f}.consult-admin-main{min-width:0;padding:clamp(18px,3vw,38px)}.consult-admin-module{display:grid;gap:22px}.consult-admin-module-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;padding-bottom:18px;border-bottom:1px solid #e3e3e3}.consult-admin-module-heading h2{margin:5px 0 6px;color:#111111;font-size:clamp(24px,3vw,32px);font-weight:900;letter-spacing:-.04em}.consult-admin-module-heading p:not(.consult-admin-kicker){margin:0;color:#6b6b6b;font-size:14px;line-height:1.6}.consult-admin-kicker{margin:0;color:#c4191f;font-size:10px;font-weight:900;letter-spacing:.2em;text-transform:uppercase}.consult-admin-metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.consult-admin-metric{display:grid;gap:8px;min-height:115px;padding:18px;border:1px solid #e3e3e3;border-radius:10px;background:#fff}.consult-admin-metric p{margin:0;color:#6b6b6b;font-size:12px;font-weight:700}.consult-admin-metric strong{color:#111111;font-size:30px;line-height:1;font-weight:900;letter-spacing:-.04em}.consult-admin-metric small{color:#8a8a8a;font-size:11px}.consult-admin-overview-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.consult-admin-overview-link{display:flex;align-items:center;gap:12px;padding:16px;border:1px solid #e3e3e3;border-radius:9px;background:#fff;text-align:left;color:#111111;cursor:pointer}.consult-admin-overview-link:hover{border-color:#c4191f;background:#f8fcfa}.consult-admin-overview-link>svg:first-child{flex:0 0 auto;color:#c4191f}.consult-admin-overview-link>svg:last-child{margin-left:auto;color:#8a8a8a}.consult-admin-overview-link span{display:grid;gap:4px}.consult-admin-overview-link b{font-size:13px}.consult-admin-overview-link small{color:#8a8a8a;font-size:11px}.consult-admin-info,.consult-admin-panel-state{padding:16px;border:1px solid #e3e3e3;border-radius:8px;background:#fff;color:#6b6b6b;font-size:13px;line-height:1.6}.consult-admin-table-wrap{overflow:auto;border:1px solid #e3e3e3;border-radius:9px;background:#fff}.consult-admin-table{width:100%;border-collapse:collapse;font-size:12px}.consult-admin-table th{position:sticky;top:0;padding:11px 13px;background:#f6f6f6;color:#466663;text-align:left;text-transform:capitalize;white-space:nowrap;font-size:10px;letter-spacing:.04em}.consult-admin-table td{max-width:320px;padding:12px 13px;border-top:1px solid #edf2f0;color:#365653;vertical-align:top;overflow-wrap:anywhere}.consult-admin-table tr:hover td{background:#fbfdfc}.consult-admin-mobile-title{display:none}.consult-admin-button{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:38px;padding:8px 12px;border:1px solid #c9ddd8;border-radius:6px;background:#fff;color:#111111;font-size:12px;font-weight:800;text-decoration:none;cursor:pointer}.consult-admin-button:hover{border-color:#c4191f;background:#f6f6f6}.consult-admin-button:disabled{opacity:.55;cursor:wait}@media(max-width:900px){.consult-admin-layout{grid-template-columns:205px minmax(0,1fr)}.consult-admin-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.consult-admin-main{padding:22px 18px}}@media(max-width:680px){.consult-admin-topbar{align-items:flex-start;flex-direction:column}.consult-admin-top-actions{width:100%}.consult-admin-layout{display:block}.consult-admin-sidebar{padding:8px 10px;border-right:0;border-bottom:1px solid #e3e3e3}.consult-admin-side-title{display:none}.consult-admin-sidebar nav{display:flex;overflow-x:auto;gap:5px;padding-bottom:2px}.consult-admin-nav-item{flex:0 0 auto;width:auto;padding:9px 11px;white-space:nowrap}.consult-admin-nav-item.is-active{box-shadow:inset 0 -3px #c4191f}.consult-admin-main{padding:17px 12px}.consult-admin-module-heading{align-items:flex-start;flex-direction:column}.consult-admin-overview-grid{grid-template-columns:1fr}.consult-admin-table{min-width:680px}.consult-admin-metrics{gap:8px}.consult-admin-metric{min-height:100px;padding:13px}.consult-admin-metric strong{font-size:25px}}
+/* Figueira Search Console and public search radar */
+.consult-admin-radar-tools{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:20px 0;color:#6b6b6b}
+.consult-admin-radar-tools label{display:flex;align-items:center;gap:9px;min-width:min(100%,420px);padding:10px 13px;border:1px solid #e3e3e3;border-radius:10px;background:#fff;color:#6b6b6b}
+.consult-admin-radar-tools input{width:100%;border:0;outline:0;background:transparent;color:#173d3b;font:inherit}
+.consult-admin-radar-tools small{font-size:12px}
+.consult-admin-radar-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:18px}
+.consult-admin-radar-card{min-width:0;overflow:hidden;border:1px solid #e3e3e3;border-radius:16px;background:#fff}
+.consult-admin-radar-card-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 20px;border-bottom:1px solid #f6f6f6}
+.consult-admin-radar-card-heading h3{margin:5px 0 0;color:#111111;font-size:18px}
+.consult-admin-radar-list{max-height:620px;overflow:auto;margin:0;padding:0;list-style:none}
+.consult-admin-radar-list li{padding:14px 20px;border-bottom:1px solid #edf4f1}
+.consult-admin-radar-list a,.consult-admin-table td a{display:inline-flex;align-items:baseline;gap:6px;color:#111111;text-decoration:none;font-weight:700;line-height:1.5}
+.consult-admin-radar-list a:hover,.consult-admin-table td a:hover{text-decoration:underline}
+.consult-admin-radar-list small{display:block;margin-top:4px;color:#8a8a8a;font-size:11px;line-height:1.5}
+.consult-admin-source-status,.consult-admin-index-state{display:inline-flex;align-items:center;gap:5px;padding:5px 8px;border-radius:99px;background:#f2f5f4;color:#667b78;font-size:11px;font-weight:700;white-space:nowrap}
+.consult-admin-source-status.is-ready,.consult-admin-index-state.is-indexed{background:#e7f6ef;color:#087a58}
+.consult-admin-source-status.is-offline,.consult-admin-index-state.is-excluded{background:#fff1e9;color:#a44d1b}
+.consult-admin-index-actions{display:flex;flex-wrap:wrap;gap:8px}
+.consult-admin-module .consult-admin-alert{display:flex;align-items:center;gap:8px}
+@media(max-width:860px){.consult-admin-radar-grid{grid-template-columns:1fr}}
+@media(max-width:600px){.consult-admin-radar-tools{align-items:stretch;flex-direction:column}.consult-admin-radar-tools label{min-width:0}.consult-admin-index-actions{width:100%}.consult-admin-index-actions button{flex:1}}
+
+/* Performance workspace follows the Taborda dashboard pattern: horizontal tabs,
+   a shared reporting period, KPI rows, trend charts and a printable report. */
+.consult-admin-app{min-height:100vh;background:#f4f4f2;color:#202124}
+.consult-admin-topbar{position:sticky;top:0;z-index:60;min-height:72px;padding:12px clamp(16px,4vw,54px);background:#fff;color:#202124;border-bottom:1px solid #dededb;box-shadow:0 2px 7px rgba(20,20,20,.06)}
+.consult-admin-topbar h1{margin:2px 0 0;color:#202124;font-size:18px;letter-spacing:-.02em}
+.consult-admin-brand-lockup{display:flex;align-items:center;gap:12px}
+.consult-admin-brand-mark{display:grid;width:42px;height:42px;place-items:center;border-radius:50%;background:#b91c1c;color:#fff;font-weight:900;font-size:22px}
+.consult-admin-topbar .consult-admin-kicker{color:#b91c1c;letter-spacing:.12em}
+.consult-admin-top-actions{align-items:center}
+.consult-admin-top-actions .consult-admin-button{min-height:36px;border-color:#d7d7d4;border-radius:7px;color:#343434}
+.consult-admin-sidebar{position:sticky;top:72px;z-index:50;padding:0;background:#b91c1c;border:0;box-shadow:0 2px 5px rgba(30,30,30,.15)}
+.consult-admin-nav-inner{display:flex;max-width:1600px;margin:0 auto;padding:0 clamp(8px,3vw,40px);overflow-x:auto;scrollbar-width:none}
+.consult-admin-nav-inner::-webkit-scrollbar{display:none}
+.consult-admin-nav-item{flex:0 0 auto;width:auto;min-height:52px;justify-content:center;padding:0 15px;border-radius:0;border-bottom:3px solid transparent;color:rgba(255,255,255,.76);font-size:13px;font-weight:700;white-space:nowrap}
+.consult-admin-nav-item svg{color:currentColor}
+.consult-admin-nav-item:hover{background:rgba(255,255,255,.1);color:#fff}
+.consult-admin-nav-item.is-active{background:transparent;color:#fff;box-shadow:none;border-bottom-color:#fff}
+.consult-admin-main{width:min(100%,1560px);margin:0 auto;padding:clamp(18px,3vw,36px) clamp(14px,3vw,40px) 42px}
+.consult-admin-mobile-title{display:none}
+.consult-admin-footer{display:flex;justify-content:space-between;gap:12px;padding:14px clamp(16px,4vw,54px);border-top:1px solid #ddd;background:#fff;color:#6b6b6b;font-size:11px}
+.consult-admin-kicker{color:#b91c1c}
+.consult-admin-module-heading{border-color:#dededb}
+.consult-admin-module-heading h2{color:#202124}
+.consult-admin-metric{border-color:#dededb;border-radius:10px;box-shadow:0 1px 2px rgba(0,0,0,.025)}
+.consult-admin-metric strong{color:#202124}
+.consult-admin-metric p{color:#606060}
+.consult-admin-button-primary{border-color:#b91c1c;background:#b91c1c;color:#fff}
+.consult-admin-performance{gap:18px}
+.consult-admin-performance-heading{align-items:center;padding:0 0 16px}
+.consult-admin-performance-heading h2{margin:3px 0 4px}
+.consult-admin-performance-toolbar{display:grid;gap:0;margin:0 0 4px;border:1px solid #dededb;border-radius:10px;background:#fff;overflow:hidden}
+.consult-admin-performance-tabs{display:flex;gap:0;overflow-x:auto;border-bottom:1px solid #e2e2df;scrollbar-width:thin}
+.consult-admin-performance-tab{display:inline-flex;flex:0 0 auto;align-items:center;gap:8px;min-height:46px;padding:0 16px;border:0;border-bottom:3px solid transparent;background:#fff;color:#555;font-size:13px;font-weight:700;white-space:nowrap;cursor:pointer}
+.consult-admin-performance-tab:hover{color:#b91c1c;background:#fafafa}
+.consult-admin-performance-tab.is-active{border-bottom-color:#b91c1c;color:#b91c1c}
+.consult-admin-date-picker{display:flex;align-items:center;gap:8px;min-height:54px;padding:8px 14px;color:#555;font-size:12px}
+.consult-admin-date-picker select,.consult-admin-date-picker input{min-height:34px;padding:5px 8px;border:1px solid #d7d7d4;border-radius:6px;background:#fff;color:#333;font:inherit}
+.consult-admin-date-picker select{font-weight:700}
+.consult-admin-date-picker button{min-height:34px;padding:0 13px;border:0;border-radius:6px;background:#b91c1c;color:#fff;font-size:12px;font-weight:800;cursor:pointer}
+.consult-admin-date-picker button:disabled{opacity:.55;cursor:wait}
+.consult-admin-period-note{display:flex;flex-wrap:wrap;align-items:center;gap:7px;color:#666;font-size:12px}
+.consult-admin-performance-content{display:grid;gap:18px;animation:consult-report-in .18s ease-out}
+.consult-admin-performance-title h3{margin:0 0 4px;color:#202124;font-size:23px;font-weight:800;letter-spacing:-.025em}
+.consult-admin-performance-title p{margin:0;color:#6a6a6a;font-size:13px;line-height:1.55}
+.consult-admin-kpi-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.consult-admin-kpi-grid .consult-admin-metric{min-height:112px;padding:17px 18px;border-top:3px solid #b91c1c}
+.consult-admin-kpi-grid .consult-admin-metric strong{font-size:27px}
+.consult-admin-report-chart-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.consult-admin-report-chart-grid-equal{align-items:stretch}
+.consult-admin-report-panel{min-width:0;overflow:hidden;border:1px solid #dededb;border-radius:10px;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.025)}
+.consult-admin-report-panel>header{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:17px 18px 12px}
+.consult-admin-report-panel>header h3{margin:0;color:#292929;font-size:15px;font-weight:800}
+.consult-admin-report-panel>header p{margin:4px 0 0;color:#777;font-size:11px;line-height:1.45}
+.consult-admin-report-panel>.recharts-responsive-container{padding:0 10px 10px}
+.consult-admin-report-panel>.consult-admin-table-wrap{margin:0 14px 14px;border-radius:7px}
+.consult-admin-report-copy{margin:0;padding:4px 18px 18px;color:#505050;font-size:13px;line-height:1.7}
+.consult-admin-report-empty{margin:0;padding:16px 18px 20px;color:#777;font-size:12px;line-height:1.6}
+.consult-admin-report-notice{padding:13px 15px;border:1px solid #cfd8e3;border-left:4px solid #52525b;border-radius:7px;background:#fff;color:#4b5563;font-size:12px;line-height:1.6}
+.consult-admin-report-notice.is-warning{border-color:#f0d3a6;border-left-color:#c47718;background:#fffaf2;color:#75480f}
+.consult-admin-report-notice.is-success{border-color:#bddbc6;border-left-color:#27814c;background:#f5fbf6;color:#225f39}
+.consult-admin-report-link{display:inline-block;max-width:270px;overflow-wrap:anywhere;color:#8f1919;text-decoration:underline;text-underline-offset:2px}
+.consult-admin-report-panel .consult-admin-table{font-size:11px}
+.consult-admin-report-panel .consult-admin-table th{background:#f0f0ee;color:#4d4d4d;font-size:10px}
+.consult-admin-report-panel .consult-admin-table td{padding:10px 12px;color:#3f3f3f}
+.consult-admin-diagnostic-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.consult-admin-indexing-embedded .consult-admin-module{gap:16px}
+.consult-admin-indexing-embedded .consult-admin-module-heading{align-items:flex-end}
+.consult-admin-report-actions{align-items:center;padding:0;border:0}
+.consult-admin-printable{display:grid;gap:15px;padding:clamp(20px,4vw,42px);border:1px solid #d8d8d5;border-radius:10px;background:#fff;color:#292929}
+.consult-admin-print-header{padding-bottom:16px;border-bottom:1px solid #d9d9d6}
+.consult-admin-print-header .consult-admin-kicker{margin:0 0 8px;font-weight:900;letter-spacing:.16em}
+.consult-admin-print-header h3{margin:0;color:#202020;font-size:25px}
+.consult-admin-print-header>p:last-child{margin:6px 0 0;color:#777;font-size:12px}
+.consult-admin-printable h4{margin:5px 0 -9px;color:#333;font-size:14px}
+.consult-admin-printable>p{margin:0;color:#505050;font-size:12px;line-height:1.65}
+.consult-admin-printable footer{margin-top:4px;padding-top:12px;border-top:1px solid #ddd;color:#777;font-size:10px}
+.consult-admin-archive{padding:14px 16px;border:1px solid #dededb;border-radius:8px;background:#fff;color:#555;font-size:12px}
+.consult-admin-archive summary{font-weight:800;cursor:pointer}
+.consult-admin-archive p{margin:8px 0 0}
+.consult-admin-spin{display:inline-block;animation:consult-spin .8s linear infinite}
+@keyframes consult-spin{to{transform:rotate(360deg)}}
+@keyframes consult-report-in{from{opacity:.6;transform:translateY(3px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:900px){.consult-admin-kpi-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.consult-admin-report-chart-grid{grid-template-columns:1fr}}
+@media(max-width:650px){.consult-admin-topbar{position:relative;align-items:flex-start;flex-direction:column;padding:13px 14px}.consult-admin-topbar h1{font-size:16px}.consult-admin-brand-mark{width:36px;height:36px;font-size:19px}.consult-admin-top-actions{width:100%}.consult-admin-sidebar{top:0}.consult-admin-nav-inner{padding:0 7px}.consult-admin-nav-item{min-height:46px;padding:0 12px;font-size:12px}.consult-admin-main{padding:17px 12px 30px}.consult-admin-date-picker{flex-wrap:wrap}.consult-admin-date-picker select{flex:1 1 100%}.consult-admin-date-picker input{flex:1 1 115px;min-width:0}.consult-admin-date-picker span{display:none}.consult-admin-performance-heading{align-items:flex-start;flex-direction:column}.consult-admin-kpi-grid{gap:8px}.consult-admin-kpi-grid .consult-admin-metric{min-height:92px;padding:12px}.consult-admin-kpi-grid .consult-admin-metric strong{font-size:22px}.consult-admin-performance-title h3{font-size:20px}.consult-admin-diagnostic-grid{grid-template-columns:1fr}.consult-admin-footer{flex-direction:column;padding:12px 14px}}
+@media print{body,.consult-admin-app{background:#fff!important}.consult-admin-topbar,.consult-admin-sidebar,.consult-admin-footer,.consult-admin-performance-heading,.consult-admin-performance-toolbar,.consult-admin-period-note,.consult-admin-report-actions,.consult-admin-archive,.consult-admin-alert,.consult-admin-report-notice{display:none!important}.consult-admin-main{width:100%;max-width:none;margin:0;padding:0}.consult-admin-performance-content{gap:0}.consult-admin-printable{border:0;border-radius:0;padding:0;box-shadow:none}.consult-admin-printable .consult-admin-metrics{break-inside:avoid}.consult-admin-printable table{font-size:9px!important}.consult-admin-printable .consult-admin-table th,.consult-admin-printable .consult-admin-table td{padding:5px 7px!important}.consult-admin-print-header h3{font-size:22px}}
+
+/* Figueira admin: Taborda-style collapsible left navigation within the Figueira site shell. */
+.consult-admin-app-shell{min-height:calc(100vh - 72px);background:#f5f8f7;color:#153c3a}
+.consult-admin-workspace-layout{display:grid;grid-template-columns:252px minmax(0,1fr);min-height:calc(100vh - 72px);transition:grid-template-columns .2s ease}
+.consult-admin-workspace-layout.is-collapsed{grid-template-columns:76px minmax(0,1fr)}
+.consult-admin-app-shell .consult-admin-sidebar{position:sticky;top:72px;align-self:start;height:calc(100vh - 72px);overflow-y:auto;padding:16px 10px;background:#fff;border:0;border-right:1px solid #e3e3e3;box-shadow:none}
+.consult-admin-sidebar-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:38px;margin:0 4px 14px;padding:0 6px}
+.consult-admin-side-title{overflow:hidden;color:#111111;font-size:14px;font-weight:800;white-space:nowrap}
+.consult-admin-sidebar-toggle{display:grid;flex:0 0 34px;width:34px;height:34px;place-items:center;border:1px solid #e3e3e3;border-radius:8px;background:#fff;color:#38605c;cursor:pointer}
+.consult-admin-sidebar-toggle:hover{background:#f6f6f6;color:#111111}
+.consult-admin-app-shell .consult-admin-sidebar nav{display:grid;gap:4px}
+.consult-admin-app-shell .consult-admin-nav-item{min-height:44px;justify-content:flex-start;padding:0 12px;border-radius:8px;background:transparent;color:#3f5e5b;font-size:13px;font-weight:700;white-space:nowrap;overflow:hidden}
+.consult-admin-app-shell .consult-admin-nav-item:hover{background:#f6f6f6;color:#111111}
+.consult-admin-app-shell .consult-admin-nav-item.is-active{background:#e8f5f1;color:#111111;box-shadow:inset 3px 0 #c4191f}
+.consult-admin-app-shell .consult-admin-nav-item span{overflow:hidden;text-overflow:ellipsis}
+.consult-admin-workspace-layout.is-collapsed .consult-admin-side-title{display:none}
+.consult-admin-workspace-layout.is-collapsed .consult-admin-sidebar-heading{justify-content:center;margin-inline:0;padding:0}
+.consult-admin-workspace-layout.is-collapsed .consult-admin-nav-item{justify-content:center;padding:0}
+.consult-admin-workspace-layout.is-collapsed .consult-admin-nav-item span{display:none}
+.consult-admin-app-shell .consult-admin-main{width:auto;max-width:none;min-width:0;margin:0;padding:28px clamp(18px,3vw,42px) 44px}
+.consult-admin-workspace-heading{align-items:center;margin-bottom:22px;padding-bottom:18px}
+.consult-admin-workspace-heading h2{margin-top:2px}
+.consult-admin-app-shell .consult-admin-kicker{color:#c4191f}
+.consult-admin-app-shell .consult-admin-module-heading h2{color:#111111}
+.consult-admin-app-shell .consult-admin-button-primary{background:#111111;border-color:#111111}
+@media(max-width:760px){
+ .consult-admin-workspace-layout,.consult-admin-workspace-layout.is-collapsed{grid-template-columns:62px minmax(0,1fr)}
+ .consult-admin-app-shell .consult-admin-sidebar{padding:12px 6px}
+ .consult-admin-sidebar-heading{justify-content:center;margin:0 0 10px;padding:0}
+ .consult-admin-side-title{display:none}
+ .consult-admin-sidebar-toggle{width:38px;height:38px}
+ .consult-admin-app-shell .consult-admin-nav-item{min-height:46px;justify-content:center;padding:0}
+ .consult-admin-app-shell .consult-admin-nav-item span{display:none}
+ .consult-admin-main{padding:18px 14px}
+}
+@media(max-width:520px){
+ .consult-admin-workspace-layout,.consult-admin-workspace-layout.is-collapsed{grid-template-columns:1fr}
+ .consult-admin-app-shell .consult-admin-sidebar{position:sticky;top:72px;z-index:20;height:auto;padding:6px 10px;border-right:0;border-bottom:1px solid #e3e3e3}
+ .consult-admin-sidebar-heading{justify-content:flex-end;min-height:38px;margin:0 2px 5px}
+ .consult-admin-workspace-layout.is-collapsed .consult-admin-sidebar-heading{justify-content:flex-end}
+ .consult-admin-app-shell .consult-admin-sidebar nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:thin;padding-bottom:3px}
+ .consult-admin-app-shell .consult-admin-nav-item{flex:0 0 42px;width:42px;height:42px}
+ .consult-admin-app-shell .consult-admin-nav-item span{display:none}
+ .consult-admin-app-shell .consult-admin-nav-item.is-active{box-shadow:inset 0 -3px #c4191f}
+ .consult-admin-app-shell .consult-admin-main{padding:16px 12px 30px}
+}
+
+/* Blog Figueira: article list and editor structure based on the approved Taborda screens. */
+.consult-blog-admin{display:grid;gap:14px}
+.consult-blog-heading{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:0 0 14px;border-bottom:1px solid #e3e3e3}
+.consult-blog-heading h3{margin:0;color:#111111;font-size:19px;font-weight:850}
+.consult-blog-heading p{margin:4px 0 0;color:#6b6b6b;font-size:12px}
+.consult-blog-actions{display:flex;flex-wrap:wrap;gap:8px}
+.consult-blog-list{display:grid;gap:12px}
+.consult-blog-post-card{position:relative;min-width:0;padding:16px 118px 14px 17px;border:1px solid #dbe6e3;border-radius:11px;background:#fff;box-shadow:0 5px 12px rgba(0,0,0,.08)}
+.consult-blog-post-card h4{margin:0;color:#111111;font-size:16px;font-weight:800;line-height:1.4}
+.consult-blog-post-card>p{margin:7px 0;color:#405956;font-size:13px;line-height:1.55}
+.consult-blog-post-title{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.consult-blog-category,.consult-blog-status{display:inline-flex;align-items:center;border-radius:6px;padding:4px 8px;background:#eff3f2;color:#566d69;font-size:10px;font-weight:750}
+.consult-blog-status.is-published{background:#e2f7eb;color:#167a49}
+.consult-blog-status.is-review{background:#fff3da;color:#8a5a0a}
+.consult-blog-status.is-draft{background:#eef2f1;color:#60716e}
+.consult-blog-post-actions{position:absolute;top:14px;right:14px;display:flex;gap:6px}
+.consult-blog-post-actions button{display:grid;width:34px;height:34px;place-items:center;border:1px solid #e1e7e5;border-radius:7px;background:#fff;color:#52635f;cursor:pointer}
+.consult-blog-post-actions button:hover{border-color:#c4191f;color:#111111}
+.consult-blog-post-actions button:last-child:hover{border-color:#eab3b3;color:#b42318}
+.consult-blog-tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
+.consult-blog-tags span{border:1px solid #e0e6e4;border-radius:5px;padding:3px 7px;color:#263b38;font-size:10px}
+.consult-blog-editor-card{display:grid;gap:15px;padding:18px;border:1px solid #e3e3e3;border-radius:11px;background:#fff;box-shadow:0 5px 14px rgba(0,0,0,.08)}
+.consult-blog-editor-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-bottom:13px;border-bottom:1px solid #f6f6f6;color:#111111}
+.consult-blog-editor-heading>div:first-child{display:flex;align-items:center;gap:8px}
+.consult-blog-seo-score{display:grid;justify-items:end;gap:2px}
+.consult-blog-seo-score small{color:#6b6b6b;font-size:10px}
+.consult-blog-seo-score b{color:#c4191f;font-size:17px}
+.consult-blog-editor-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3px;padding:3px;border-radius:7px;background:#f0f4f3}
+.consult-blog-editor-tabs button{min-height:34px;border:0;border-radius:5px;background:transparent;color:#6a7774;font-size:11px;font-weight:700;cursor:pointer}
+.consult-blog-editor-tabs button.is-active{background:#fff;color:#111111;box-shadow:0 1px 3px rgba(0,0,0,.1)}
+.consult-blog-editor-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px 16px}
+.consult-blog-editor-fields label{display:grid;align-content:start;gap:6px;min-width:0;color:#293d3a;font-size:11px;font-weight:700}
+.consult-blog-editor-fields label.full,.consult-blog-editor-note.full,.consult-blog-social-preview.full{grid-column:1/-1}
+.consult-blog-editor-fields label small{color:#7d8d89;font-size:10px;font-weight:500}
+.consult-blog-editor-fields .consult-admin-input{min-width:0}
+.consult-blog-markdown{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;line-height:1.55}
+.consult-blog-editor-note{display:grid;gap:5px;padding:12px;border-radius:8px;background:#f1f7f5;color:#49635f;font-size:11px;line-height:1.5}
+.consult-blog-editor-note strong{color:#111111}
+.consult-blog-social-preview{display:grid;gap:6px;padding:13px;border:1px solid #dfece8;border-radius:8px;background:#f6f6f6;color:#111111}
+.consult-blog-social-preview small{color:#c4191f;font-weight:800}
+.consult-blog-social-preview span{color:#6b6b6b;font-size:11px}
+.consult-blog-check{grid-template-columns:auto 1fr!important;align-items:center!important}
+.consult-blog-editor-footer{display:flex;flex-wrap:wrap;gap:8px;padding-top:12px;border-top:1px solid #f6f6f6}
+@media(max-width:680px){
+ .consult-blog-heading{align-items:flex-start;flex-direction:column}
+ .consult-blog-actions{width:100%}
+ .consult-blog-actions button{flex:1}
+ .consult-blog-post-card{padding:15px}
+ .consult-blog-post-actions{position:static;margin:0 0 10px}
+ .consult-blog-editor-fields{grid-template-columns:1fr}
+ .consult-blog-editor-fields label.full,.consult-blog-editor-note.full,.consult-blog-social-preview.full{grid-column:auto}
+ .consult-blog-editor-footer button{flex:1}
+}
+.consult-trend-create-article{margin-top:8px;border:1px solid #e3e3e3;border-radius:6px;background:#fff;padding:5px 8px;color:#111111;font-size:10px;font-weight:800;cursor:pointer}
+.consult-trend-create-article:hover{border-color:#c4191f;background:#f3faf7}
+
+.consult-ai-generation-card{display:grid;grid-template-columns:minmax(0,1fr) minmax(240px,320px);gap:14px 24px;margin:0 0 18px;padding:18px;border:1px solid #cfe4df;border-radius:12px;background:linear-gradient(135deg,#f2fbf8,#fff)}
+.consult-ai-generation-copy{min-width:0}
+.consult-ai-generation-title{display:flex;align-items:center;gap:8px;color:#111111;font-size:15px}
+.consult-ai-generation-title svg{color:#c4191f}
+.consult-ai-generation-copy p{margin:7px 0 0;color:#58716e;font-size:13px;line-height:1.55}
+.consult-ai-generation-controls{display:flex;align-items:end;gap:10px}
+.consult-ai-generation-controls label{display:grid;flex:1;gap:5px;min-width:0}
+.consult-ai-generation-controls label span{font-size:12px;font-weight:600;color:#3d3d3d}
+.consult-ai-generation-controls .consult-admin-button{white-space:nowrap}
+.consult-ai-generation-topic{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:end;gap:10px;padding-top:12px;border-top:1px solid #e3e3e3}
+.consult-ai-generation-topic label{display:grid;flex:1 1 320px;gap:5px;min-width:0}
+.consult-ai-generation-topic label span{font-size:12px;font-weight:600;color:#3d3d3d}
+.consult-ai-generation-topic .consult-admin-button{white-space:nowrap}
+.consult-ai-generation-topic>small{flex-basis:100%;color:#72827f;font-size:12px}
+.consult-ai-generation-topic textarea{resize:vertical;font:inherit}
+.consult-ai-generation-queue{flex-basis:100%;margin:0;padding:0;list-style:none;display:grid;gap:4px;font-size:12px;color:#3d3d3d}
+.consult-ai-generation-queue li[data-state=barrado] b{color:#b42318}
+.consult-ai-generation-queue li[data-state=ok] b{color:#087f70}
+.consult-ai-generation-ideas{flex-basis:100%;display:flex;flex-wrap:wrap;gap:6px}
+.consult-ai-generation-ideas .consult-admin-button{white-space:normal;text-align:left;font-size:12px}
+.consult-ai-generation-setup{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;padding-top:12px;border-top:1px solid #e3e3e3;color:#5e7470;font-size:12px}
+.consult-ai-generation-setup a{display:inline-flex;align-items:center;gap:5px;color:#087f70;font-weight:600;text-decoration:none}
+.consult-ai-generation-setup a:hover{text-decoration:underline}
+.consult-ai-generation-setup small{flex-basis:100%;color:#72827f}
+.consult-ai-generation-setup code{padding:2px 5px;border-radius:4px;background:#e4f2ee;color:#111111;font-size:11px}
+@media(max-width:760px){.consult-ai-generation-card{grid-template-columns:1fr}.consult-ai-generation-controls{flex-direction:column;align-items:stretch}.consult-ai-generation-controls .consult-admin-button{justify-content:center}.consult-ai-generation-setup{align-items:flex-start;flex-direction:column}}
+
+
+/* Figueira Admin: visual original do Lovable/Base44, sem painéis extras. */
+.consult-admin-app-shell{background:#f8faf9;color:#263a37}
+.consult-admin-workspace-layout{display:grid;grid-template-columns:240px minmax(0,1fr);max-width:none;margin:0;min-height:calc(100vh - 96px)}
+.consult-admin-workspace-layout.is-collapsed{grid-template-columns:64px minmax(0,1fr)}
+.consult-admin-workspace-layout .consult-admin-sidebar{position:sticky;top:96px;align-self:start;height:calc(100vh - 96px);overflow-y:auto;padding:0;border-right:1px solid #e5e7eb;background:#fff}
+.consult-admin-sidebar-heading{display:flex;align-items:center;justify-content:space-between;height:48px;padding:0 10px;border-bottom:1px solid #f0f2f2}
+.consult-admin-sidebar-heading .consult-admin-side-title{padding:0 8px;color:#111111;font-size:14px;letter-spacing:0;text-transform:none;font-weight:800}
+.consult-admin-sidebar nav{gap:0;padding:8px 0}
+.consult-admin-sidebar .consult-admin-nav-item{width:100%;display:flex;align-items:center;gap:12px;margin:0;border-radius:0;border-right:2px solid transparent;padding:11px 15px;color:#4b5563;font-size:14px;font-weight:500}
+.consult-admin-sidebar .consult-admin-nav-item:hover{background:#f3f6f5}
+.consult-admin-sidebar .consult-admin-nav-item.is-active{background:#e9f5f1;color:#111111;border-right-color:#c4191f;box-shadow:none;font-weight:700}
+.consult-admin-workspace-layout .consult-admin-main{padding:24px clamp(16px,3vw,32px);background:#f9fafb}
+.consult-admin-workspace-heading{margin:0 0 22px;border:0;padding:0}
+.consult-admin-workspace-heading .consult-admin-kicker{display:none}
+.consult-admin-workspace-heading h2{font-size:29px;letter-spacing:-.025em;font-weight:750}
+.consult-admin-workspace-heading p{color:#6b7280}
+.consult-insights-hub{display:grid;gap:24px}
+.consult-insights-heading{display:flex;justify-content:space-between;align-items:start;flex-wrap:wrap;gap:12px}
+.consult-insights-heading h2{margin:0;display:flex;align-items:center;gap:10px;color:#111111;font-size:23px;line-height:1.25;font-weight:800}
+.consult-insights-heading h2 svg{color:#c4191f;flex-shrink:0}
+.consult-insights-heading p{margin:8px 0 0;color:#64748b;font-size:13px}
+.consult-insights-toolbar{display:flex;align-items:center;gap:10px}
+.consult-insights-toolbar select,.consult-insights-toolbar button{height:38px;padding:0 13px;background:#fff;border:1px solid #d1d5db;border-radius:7px;color:#111111;font-size:13px}
+.consult-insights-toolbar button{display:flex;align-items:center;gap:7px;font-weight:700;cursor:pointer}
+.consult-insight-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.consult-insight-stat{padding:18px 16px;min-height:98px;background:#fff;border:1px solid #e5e7eb;border-radius:12px;box-shadow:0 3px 12px #102e2610}
+.consult-insight-stat p{margin:0 0 8px;display:flex;align-items:center;gap:6px;color:#64748b;font-size:12px}
+.consult-insight-stat p svg{color:#079777}
+.consult-insight-stat strong{display:block;font-size:24px;color:#111111;font-weight:800;line-height:1.2}
+.consult-insight-stat small{color:#6b7280;font-size:11px}
+.consult-insight-charts{display:grid;grid-template-columns:2fr 1fr;gap:20px}
+.consult-insight-charts:has(.tone-paid){grid-template-columns:1fr 1fr}
+.consult-insight-card{overflow:hidden;background:#fff;border:1px solid #e5e7eb;border-radius:12px;box-shadow:0 3px 14px #133d3510;min-width:0}
+.consult-insight-card>header{display:flex;gap:10px;align-items:start;padding:18px 20px 12px;border-bottom:1px solid #f6f6f6;color:#111111}
+.consult-insight-card>header>svg{color:#c4191f;flex-shrink:0;margin-top:3px}
+.consult-insight-card h3{font-size:16px;font-weight:800;margin:0}
+.consult-insight-card header p{font-size:12px;color:#6b7280;margin:6px 0 0;line-height:1.55}
+.consult-insight-body{padding:16px 20px}
+.consult-insight-body>p{font-size:13px;color:#64748b;line-height:1.6}
+.consult-insight-body>small{font-size:11px;line-height:1.5;color:#64748b}
+.consult-insight-investment{display:grid;grid-template-columns:1fr 1fr;gap:14px 18px;margin:6px 0 16px}
+.consult-insight-investment p{margin:0;color:#6b7280;font-size:12px}
+.consult-insight-investment strong{display:block;margin-top:6px;color:#111111;font-size:19px}
+.consult-insight-card.tone-paid{border-color:#f4d9d4}
+.consult-insight-card.tone-paid>header>svg{color:#b45340}
+.consult-insight-card.tone-organic{border-color:#bfe8db}
+.consult-insight-opportunity{display:flex;gap:14px;align-items:center;justify-content:space-between;padding:11px 0;border-bottom:1px solid #f6f6f6}
+.consult-insight-opportunity:last-child{border-bottom:0}
+.consult-insight-opportunity b{display:block;font-size:13px;color:#173e3b;font-weight:750}
+.consult-insight-opportunity small{display:block;margin-top:3px;font-size:11px;color:#64748b}
+.consult-insight-opportunity button{white-space:nowrap;display:flex;gap:5px;align-items:center;border:1px solid #cce6de;border-radius:7px;background:#f2faf7;color:#111111;padding:6px 8px;cursor:pointer;font-size:11px;font-weight:800}
+.consult-insight-opportunity button:hover{background:#d8f3e9}
+.consult-insight-automation{display:flex;gap:20px;align-items:center;justify-content:space-between}
+.consult-insight-automation>div{min-width:0}
+.consult-insight-automation p{margin:10px 0 8px;color:#365b57;font-size:13px}
+.consult-insight-automation small{color:#6b7280;font-size:12px;line-height:1.5}
+.consult-insight-flag{display:inline-block;background:#e3f4eb;color:#111111;border-radius:5px;padding:5px 8px;font-size:11px;font-weight:750}
+.consult-insight-automation button{display:flex;align-items:center;justify-content:center;gap:8px;flex-shrink:0;border:0;border-radius:8px;padding:12px 15px;background:#111111;color:#fff;font-weight:750;font-size:12px;cursor:pointer}
+.consult-insight-automation button:disabled{opacity:.5;cursor:wait}
+.consult-insight-body>.consult-admin-alert{margin-top:14px}
+@media(max-width:1050px){.consult-insight-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.consult-insight-charts{grid-template-columns:1fr}}
+@media(max-width:720px){.consult-admin-workspace-layout,.consult-admin-workspace-layout.is-collapsed{grid-template-columns:1fr}.consult-admin-workspace-layout .consult-admin-sidebar{position:relative;top:0;height:auto;max-height:58px;overflow-x:auto}.consult-admin-sidebar nav{display:flex;white-space:nowrap}.consult-admin-sidebar .consult-admin-nav-item{min-width:max-content;width:auto}.consult-admin-workspace-layout .consult-admin-main{padding:18px 14px}.consult-insight-stats{gap:9px}.consult-insight-stat{padding:13px 10px;min-height:82px}.consult-insight-stat strong{font-size:20px}.consult-insight-charts:has(.tone-paid){grid-template-columns:1fr}.consult-insight-automation{flex-direction:column;align-items:stretch}.consult-insights-heading h2{font-size:20px}}
+
+
+.consult-ai-insights-columns{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.consult-ai-insights-columns section{min-width:0}
+.consult-ai-insights-columns h4{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:800;color:#111111;margin:0 0 10px}
+.consult-ai-insights-columns section>p{font-size:12px;color:#64748b;line-height:1.6}
+.consult-ai-insight-item{padding:12px;margin-bottom:9px;border-radius:8px;border:1px solid #e4ebe8;background:#f9fbfa}
+.consult-ai-insight-item strong{display:block;margin-top:8px;color:#244944;font-size:13px}
+.consult-ai-insight-item p{font-size:12px;line-height:1.5;color:#586d68;margin:6px 0 0}
+@media(max-width:1050px){.consult-ai-insights-columns{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.consult-ai-insights-columns{grid-template-columns:1fr}}
+
+
+/* Blog admin: editor com a composição do Lovable original */
+.consult-blog-admin{gap:22px}
+.consult-blog-heading{border:0;padding:0 0 8px}
+.consult-blog-heading h3{font-size:22px;font-weight:800}
+.consult-blog-editor-card{padding:0;overflow:hidden;gap:0;border:1px solid #e5e7eb;border-radius:12px;box-shadow:0 6px 20px rgba(19,61,53,.07)}
+.consult-blog-editor-heading{padding:18px 24px;border-bottom:1px solid #e5e7eb}
+.consult-blog-editor-heading strong{font-size:18px;font-weight:800}
+.consult-blog-seo-score small{font-size:13px}
+.consult-blog-seo-score b{font-size:25px}
+.consult-blog-editor-tabs{margin:24px 24px 20px;grid-template-columns:repeat(4,1fr);background:#f2f4f3;border-radius:8px;padding:4px}
+.consult-blog-editor-tabs button{min-height:39px;font-size:13px}
+.consult-blog-editor-card>.consult-blog-editor-fields,
+.consult-blog-editor-card>.consult-ai-generation-card,
+.consult-blog-editor-card>.consult-blog-search-preview,
+.consult-blog-editor-card>div[style],
+.consult-blog-editor-card>.consult-blog-editor-footer{margin-left:24px;margin-right:24px}
+.consult-blog-editor-fields{grid-template-columns:minmax(0,1fr);gap:17px}
+.consult-blog-editor-fields label{font-size:13px;font-weight:650;gap:8px}
+.consult-blog-editor-fields label.full,.consult-blog-editor-note.full,.consult-blog-social-preview.full{grid-column:1}
+.consult-blog-editor-fields .consult-admin-input{font-size:13px;padding:11px;border-radius:7px}
+.consult-blog-editor-footer{border-top:1px solid #e5e7eb;padding:21px 0 24px;margin-top:24px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.consult-rich-blog{display:grid;gap:12px;min-width:0}
+.consult-rich-blog-heading{display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap}
+.consult-rich-blog-heading label{font-size:13px;font-weight:650}
+.consult-rich-blog-heading .consult-admin-button{min-height:32px}
+.consult-rich-editor-wrap{border:1px solid #d7e2df;border-radius:8px;background:#fff;overflow:hidden}
+.consult-rich-editor-wrap .ql-toolbar.ql-snow{border:0;border-bottom:1px solid #e5e7eb;background:#fafafa}
+.consult-rich-editor-wrap .ql-container.ql-snow{border:0;font:14px/1.65 Arial,sans-serif}
+.consult-rich-editor-wrap .ql-editor{min-height:400px;color:#244642;padding:18px;line-height:1.8}
+.consult-rich-editor-hint{margin:0;font-size:11px;color:#64748b}
+.consult-markdown-import{padding:16px;border:1px solid #bce9d6;background:#edf9f3;border-radius:9px;display:grid;gap:10px}
+.consult-markdown-import strong{color:#065a45;font-size:14px}
+.consult-markdown-import p{color:#40725e;margin:0;font-size:12px}
+.consult-markdown-import button{justify-self:start}
+.consult-rich-revise{display:grid;gap:9px;padding:14px;background:#f3fbf7;border:1px solid #bce9d6;border-radius:9px}
+.consult-rich-revise label{font-weight:750;color:#111111;font-size:13px}
+.consult-rich-revise button{justify-self:start;background:#c4191f;border-color:#c4191f}
+.consult-blog-cover-field{display:grid;gap:10px}
+.consult-blog-cover-field>label{font-size:13px;font-weight:650}
+.consult-blog-cover-actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.consult-blog-cover-actions .consult-admin-input{flex:1 1 260px}
+.consult-blog-cover-preview{display:block;max-width:340px;max-height:200px;object-fit:cover;border-radius:9px;margin-top:8px}
+.consult-blog-search-preview{border:1px solid #dcebf5;background:#eff7ff;border-radius:10px;padding:15px;margin-bottom:18px}
+.consult-blog-search-preview h4{margin:0 0 10px;color:#111111;font-weight:800;font-size:14px}
+.consult-blog-google-result{background:white;border:1px solid #e0e8eb;border-radius:7px;padding:14px;display:grid;gap:4px}
+.consult-blog-google-result strong{font-size:18px;color:#1a0dab;font-weight:500}
+.consult-blog-google-result span{font-size:12px;color:#15803d}
+.consult-blog-google-result p{font-size:12px;color:#4b5563;margin:0}
+.consult-blog-chip-field{display:grid;gap:9px}
+.consult-blog-chip-field>label{font-weight:650;font-size:13px}
+.consult-blog-chip-form{display:flex;gap:8px}
+.consult-blog-chip-form input{flex:1}
+.consult-blog-chip-list{display:flex;flex-wrap:wrap;gap:6px}
+.consult-blog-chip-list>span{display:inline-flex;align-items:center;gap:6px;padding:5px 9px;border-radius:6px;background:#e0f0ff;color:#1d4e8f;font-size:11px}
+.consult-blog-chip-list>span button{background:transparent;border:0;padding:0;cursor:pointer;color:inherit}
+.consult-blog-social-image{display:block;max-width:100%;height:190px;object-fit:cover;border-radius:6px;margin-bottom:8px}
+.consult-blog-post-card{padding:24px 185px 24px 24px;border-color:#e5e7eb;box-shadow:0 5px 16px rgba(0,0,0,.07)}
+.consult-blog-post-card h4{font-size:18px}
+.consult-blog-post-card>p{font-size:13px}
+@media(max-width:720px){
+  .consult-blog-editor-card>.consult-blog-editor-fields,.consult-blog-editor-card>.consult-ai-generation-card,.consult-blog-editor-card>.consult-blog-search-preview,.consult-blog-editor-card>div[style],.consult-blog-editor-card>.consult-blog-editor-footer{margin-left:14px;margin-right:14px}
+  .consult-blog-editor-tabs{margin:14px}
+  .consult-blog-editor-heading{padding:15px}
+  .consult-blog-post-card{padding:16px}
+  .consult-blog-cover-actions{flex-direction:column;align-items:stretch}
+}
+
+
+.consult-blog-autopublish{display:flex;align-items:center;gap:15px;padding:20px;border:1px solid #e4ebe7;background:#fff;border-radius:12px;box-shadow:0 2px 12px rgba(0,0,0,.05)}
+.consult-blog-autopublish>svg{flex:0 0 auto;color:#111111}
+.consult-blog-autopublish>div:nth-child(2){flex:1;min-width:0}
+.consult-blog-autopublish strong{color:#244944;font-size:14px;font-weight:750}
+.consult-blog-autopublish p{margin:6px 0 0;color:#64748b;font-size:12px}
+.consult-blog-autopublish-status{display:flex;align-items:center;gap:10px;color:#586861;font-size:12px;white-space:nowrap}
+.consult-blog-toggle-off{display:block;position:relative;width:38px;height:21px;border-radius:20px;background:#d1d5db}
+.consult-blog-toggle-off::before{content:"";position:absolute;top:3px;left:3px;width:15px;height:15px;border-radius:50%;background:#fff;box-shadow:0 1px 3px #0002}
+@media(max-width:600px){.consult-blog-autopublish{flex-wrap:wrap}.consult-blog-autopublish-status{width:100%;justify-content:flex-end}}
+
+
+/* Lovable / Base44 reference: Search Console and Analytics */
+.lovable-report{display:grid;gap:18px;max-width:100%;font-family:inherit;color:#243b39}
+.lovable-report-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap}
+.lovable-report-heading h2{display:flex;gap:9px;align-items:center;font-size:22px;font-weight:800;color:#111111;margin:0 0 5px}
+.lovable-report-heading h2 svg{color:#10ad7b}
+.lovable-report-heading p{font-size:13px;color:#69758a;margin:0}
+.lovable-report-actions{display:flex;gap:10px;align-items:center}
+.lovable-report-actions select,.lovable-report-actions button{background:#fff;border:1px solid #dce6e4;border-radius:7px;min-height:37px;padding:7px 12px;color:#21433e;font-size:13px}
+.lovable-report-actions button{display:flex;gap:7px;align-items:center;cursor:pointer}
+.lovable-report-actions button:disabled{opacity:.5;cursor:wait}
+.lovable-kpis{display:grid;gap:16px}
+.lovable-kpis.four{grid-template-columns:repeat(4,minmax(0,1fr))}
+.lovable-kpis.six{grid-template-columns:repeat(6,minmax(0,1fr))}
+.lovable-kpi{display:flex;align-items:center;gap:12px;min-height:87px;padding:16px;background:#fff;border:1px solid #e3e3e3;border-radius:11px;box-shadow:0 3px 8px rgba(0,0,0,.075)}
+.lovable-kpi-icon{width:42px;height:42px;border-radius:50%;display:flex;justify-content:center;align-items:center;flex-shrink:0}
+.lovable-kpi-icon.blue{background:#dceafe;color:#2563eb}
+.lovable-kpi-icon.green{background:#ddf9e8;color:#16a34a}
+.lovable-kpi-icon.red{background:#fce8e8;color:#dc2626}
+.lovable-kpi-icon.purple{background:#f2e0ff;color:#9333ea}
+.lovable-kpi-icon.orange{background:#ffebd5;color:#f97316}
+.lovable-kpi-icon.teal{background:#dbf6ef;color:#10a88b}
+.lovable-kpi-icon.pink{background:#fce4f3;color:#ec4899}
+.lovable-kpi span{display:block;font-size:12px;color:#7a8191;line-height:1.3}
+.lovable-kpi b{display:block;color:#111111;font-size:22px;line-height:1.35;font-weight:800}
+.lovable-kpi.stacked{display:block;min-width:0}
+.lovable-kpi.stacked .lovable-kpi-icon{width:34px;height:34px;margin-bottom:10px}
+.lovable-kpi.stacked b{font-size:21px}
+.lovable-report-panel{min-width:0;padding:17px 17px 20px;border-radius:11px;background:#fff;border:1px solid #dce8e6;box-shadow:0 3px 10px rgba(16,61,55,.065)}
+.lovable-report-panel h3{display:flex;align-items:center;gap:6px;color:#111111;font-size:14px;font-weight:800;margin:0 0 20px}
+.lovable-table-wrap{overflow-x:auto;margin:0 -17px -20px}
+.lovable-table-wrap table{border-collapse:collapse;width:100%;font-size:13px}
+.lovable-table-wrap th{padding:11px 13px;background:#f8fafb;border-bottom:1px solid #e6ebee;color:#485265;font-weight:750;text-align:left;white-space:nowrap}
+.lovable-table-wrap td{padding:10px 13px;border-bottom:1px solid #e6ebee;color:#4e5a69}
+.lovable-table-wrap td:first-child{max-width:390px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#253b39;font-weight:550}
+.lovable-table-wrap td a{color:#1d4ed8;text-decoration:none}
+.lovable-table-wrap td a:hover{text-decoration:underline}
+.lovable-table-wrap tbody tr:hover{background:#f7faf9}
+.lovable-report-columns{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:stretch}
+.lovable-pos{color:#bf7c00!important;font-weight:800}
+.lovable-index-ok{color:#16834b;font-weight:750}
+.lovable-index-warn{color:#dc2626;font-weight:750}
+.lovable-index-unknown{color:#64748b;font-size:11px}
+.lovable-inline-warning{margin:0 0 16px;padding:13px;background:#fff6de;border:1px solid #f3dc95;border-radius:8px;color:#815d14;font-size:12px;line-height:1.5}
+.lovable-empty{margin:15px 0;font-size:13px;color:#7a8596}
+.lovable-suggestions{display:grid;gap:10px}
+.lovable-suggestion{display:flex;align-items:flex-start;gap:12px;border:1px solid #f5df9a;background:#fffceb;color:#263c3a;border-radius:8px;padding:13px}
+.lovable-suggestion.danger{background:#fef0f0;border-color:#f7cccc}
+.lovable-suggestion>svg{flex-shrink:0;color:#e2a000;margin-top:2px}
+.lovable-suggestion.danger>svg{color:#dc2626}
+.lovable-suggestion strong{font-size:13px}
+.lovable-suggestion p{font-size:12px;margin:4px 0 0;line-height:1.5;color:#526071}
+.lovable-source-note{color:#64748b;font-size:11px}
+@media(max-width:1100px){.lovable-kpis.six{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:900px){.lovable-kpis.four{grid-template-columns:repeat(2,minmax(0,1fr))}.lovable-report-columns{grid-template-columns:1fr}}
+@media(max-width:600px){.lovable-kpis.six{grid-template-columns:repeat(2,minmax(0,1fr))}.lovable-kpi{padding:10px;gap:8px}.lovable-kpi b{font-size:18px}.lovable-report-heading h2{font-size:18px}.lovable-report-panel{padding:12px}}
+
+
+/* Lovable: analysis cards, click distribution and opportunity panels */
+.consult-insight-stats{grid-template-columns:repeat(4,minmax(0,1fr))}
+.consult-insight-stat{min-height:80px;padding:13px 14px}
+.consult-insight-stat p{font-size:11px}
+.consult-insight-stat strong{font-size:20px}
+.consult-insight-card{box-shadow:0 3px 9px rgba(12,55,47,.09);border-radius:10px}
+.consult-insight-charts{grid-template-columns:2fr 1fr;gap:20px}
+.consult-insight-charts.equal{grid-template-columns:1fr 1fr}
+.consult-insight-card.tone-investment{border-color:#efd28b;background:#fff9e6}
+.consult-insight-card.tone-investment>header{border:0;padding-bottom:7px}
+.consult-insight-card.tone-investment>header svg{color:#b97817}
+.consult-insight-card.tone-investment .consult-insight-body{padding-top:4px}
+.consult-insight-investment{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.consult-insight-investment strong{font-size:17px}
+.consult-insight-card.tone-paid{border-color:#fac4c4}
+.consult-insight-card.tone-paid>header{color:#9c2525}
+.consult-insight-card.tone-organic{border-color:#b7d8f5}
+.consult-insight-card.tone-organic>header{color:#1e40af}
+.consult-insight-card.tone-organic>header svg{color:#1e40af}
+.consult-insight-card.tone-overlap{border-color:#b0e0c6}
+.consult-insight-card.tone-overlap>header{color:#18744c}
+.consult-insight-card.tone-overlap>header svg{color:#18744c}
+.consult-insight-term-list{max-height:320px;overflow-y:auto;display:grid;gap:5px}
+.consult-insight-term{display:flex;justify-content:space-between;gap:10px;padding:9px 10px;align-items:center;background:#edf4ff;border-radius:6px}
+.consult-insight-term.is-paid{background:#fff0f0}
+.consult-insight-term strong{font-size:12px;font-weight:650;line-height:1.35;color:#34445a}
+.consult-insight-term small{display:block;margin-top:4px;font-size:10px;color:#657386}
+.consult-insight-term-badge{flex-shrink:0;border-radius:5px;background:#d8e6ff;padding:4px 6px;color:#1e40af;font-size:10px;font-weight:750}
+.is-paid>.consult-insight-term-badge{background:#ffdddd;color:#991b1b}
+.consult-insight-note{display:block;margin-top:10px;color:#67758b;font-size:10px}
+.consult-ai-insights-columns{grid-template-columns:repeat(4,minmax(0,1fr))}
+.consult-ai-insight-item{padding:11px 9px;background:#f8fafb;border-color:#e4e7eb}
+.consult-ai-insight-item .consult-insight-flag{padding:3px 6px;font-size:10px;border-radius:4px;color:#b91c1c;background:#fee2e2}
+.consult-ai-insight-item strong{font-size:12px;line-height:1.4}
+.consult-ai-insight-item p{font-size:11px;line-height:1.4}
+.consult-insights-toolbar button{border-radius:6px}
+.consult-insights-toolbar button:first-child:not(:last-child){background:#eff5ff;color:#1d4ed8;border-color:#bfd5fa}
+.consult-insights-toolbar button:last-child:not(:first-child){background:#111111;color:#fff;border-color:#111111}
+@media(max-width:960px){.consult-insight-charts,.consult-insight-charts.equal{grid-template-columns:1fr}.consult-insight-investment{grid-template-columns:repeat(2,minmax(0,1fr))}.consult-ai-insights-columns{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.consult-insight-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.consult-ai-insights-columns{grid-template-columns:1fr}}
+
+/* Indexação Lovable */
+.lovable-index-stat{min-height:87px;padding:16px;background:#fff;border:1px solid #e3e3e3;border-radius:11px;box-shadow:0 3px 8px rgba(0,0,0,.075)}
+.lovable-index-stat span{display:block;color:#66758a;font-size:12px}
+.lovable-index-stat strong{display:block;font-size:22px;color:#111111;margin-top:5px;font-weight:800}
+.lovable-index-stat strong.green{color:#16a34a}.lovable-index-stat strong.amber{color:#d97706}.lovable-index-stat strong.red{color:#dc2626}
+.lovable-table-wrap td:first-child a{display:block;font-size:10px;margin-top:4px;color:#2563eb;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lovable-table-wrap td:first-child strong{font-weight:700;font-size:12px}
+.lovable-status{display:inline-flex;align-items:center;gap:4px;padding:5px 8px;border-radius:15px;font-size:10px;font-weight:750;white-space:nowrap}
+.lovable-status.ok{color:#15803d;background:#d9fbe8}.lovable-status.fail{color:#b91c1c;background:#fee2e2}.lovable-status.unknown{color:#667085;background:#f1f3f5}
+.lovable-inspect-link{display:inline-flex;align-items:center;gap:5px;white-space:nowrap;padding:5px 8px;border:1px solid #bfd5fa;border-radius:5px;color:#1d4ed8;font-size:11px;text-decoration:none}
+
+/* Ações editoriais: mesmas cores semânticas do painel aprovado */
+.consult-blog-post-actions button[title="Aprovar e publicar"]{color:#15803d;background:#ecfdf3;border-color:#bbebcb}
+.consult-blog-post-actions button[title^="Rejeitar"]{color:#b91c1c;background:#fff1f2;border-color:#fecdd3}
+.consult-blog-post-actions button[title^="Gerar post social"]{color:#2563eb;background:#eff6ff;border-color:#bfdbfe}
+.consult-blog-post-actions button[title="Editar"]{color:#111111;background:#eef8f4;border-color:#bfdfd0}
+.consult-blog-status.is-review{background:#fef3c7;color:#a16207}
+.consult-blog-status.is-published{background:#dcfce7;color:#15803d}
+.consult-blog-autopublish-status button{border:0;padding:0;cursor:pointer}
+.consult-blog-autopublish-status button:disabled{cursor:not-allowed;opacity:.6}
+.consult-blog-toggle-on{display:block;position:relative;width:38px;height:21px;border-radius:20px;background:#111111}
+.consult-blog-toggle-on::before{content:"";position:absolute;top:3px;right:3px;width:15px;height:15px;border-radius:50%;background:#fff;box-shadow:0 1px 3px #0002}
