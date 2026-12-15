@@ -247,6 +247,10 @@
       ]
     },
     {
+      "source": "/api/figueira-admin/:action",
+      "destination": "/api/figueira-admin?action=:action"
+    },
+    {
       "source": "/api/meta/whatsapp-webhook",
       "destination": "/api/meta/whatsapp-webhook"
     },
