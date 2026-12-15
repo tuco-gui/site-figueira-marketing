@@ -7,15 +7,15 @@
 
 | Recurso | Onde está | Como funciona |
 |---|---|---|
-| Gerar por tema | `server/blog-engine/motor.js` (`generateThemeArticle`), ação `theme` em `api/institutional/blog-motor.js` | Texto livre vira artigo em **revisão**. Barra tema fora do nicho (422) e tema repetido (409). |
+| Gerar por tema | `server/blog-engine/motor.js` (`generateThemeArticle`), ação `motor-theme` do endpoint do editor (`server/blog-engine/motor-api.js`) | Texto livre vira artigo em **revisão**. Barra tema fora do nicho (422) e tema repetido (409). |
 | Fila de temas | `public/figueira-blog/motor.js` | Até 10 temas, um por linha. Cada um passa pelo mesmo caminho do "Gerar por tema" e vira um rascunho em revisão. |
 | Fontes confiáveis | `server/blog-engine/sources.js` | Lista fechada (domínios ou URLs https). Só elas entram na seção "Fontes e referências"; o servidor remove qualquer outro link. Páginas com URL completa são lidas (sem redirecionamento, 8 s, 1,5 mil caracteres) só como base de pesquisa. |
 | Temas em alta | `trendCandidates` | Google Trends BR e Google Notícias, filtrados por nicho, sem vaga/sorteio/promoção, máximo 60 dias, sem repetir o que já existe. |
-| Autoblog por tendências | `server/blog-engine/autoblog.js`, `api/institutional/blog-autoblog.js` | Alterna lacuna medida (Search Console/Ads) com tendência. Quarta prefere tendência, segunda e sexta preferem lacuna. Sem uma, usa a outra; sem nenhuma, usa a hipótese editorial. Nunca inventa métrica. |
+| Autoblog por tendências | `server/blog-engine/autoblog.js` e `autoblog-http.js`, chamados por GET em `api/institutional/blog-cron.js` | Alterna lacuna medida (Search Console/Ads) com tendência. Quarta prefere tendência, segunda e sexta preferem lacuna. Sem uma, usa a outra; sem nenhuma, usa a hipótese editorial. Nunca inventa métrica. |
 | SEO 80+ | `server/blog-engine/quality.js` (`seoScore`, `ensureSeo`) | Nota de 0 a 100. Completa limites sozinho e, se ficar abaixo de 80, faz UMA otimização por IA só dos campos de SEO. |
 | Anti-repetição e tamanho | `findSimilarTitle`, `expandIfShort` | Mesmo tema reescrito é barrado (70% das palavras, ou 3 palavras com um termo central). Artigo abaixo de 650 palavras ganha uma expansão. |
 | Interruptor "Aguardar revisão" | painel | Neste site fica **sempre ligado e travado**: nada publica sozinho. |
-| Agendamento | `vercel.json` (`crons`) | `0 12 * * 1,3,5` (segunda, quarta e sexta, 9h de Brasília). |
+| Agendamento | `vercel.json` (`crons`, caminho `/api/institutional/blog-cron`) | `0 12 * * 1,3,5` (segunda, quarta e sexta, 9h de Brasília). |
 
 Tudo que o motor gera termina em `status = review`. Publicar continua sendo ato de um administrador, com confirmação, no editor que já existia.
 
@@ -46,7 +46,7 @@ Tudo que o motor gera termina em `status = review`. Publicar continua sendo ato 
 
 ## Como levar o motor para um site novo
 
-1. Copie `server/blog-engine/` (núcleo, `quality`, `sources`, `motor`, `autoblog`, adaptadores) e `api/<escopo>/blog-motor.js`, `blog-autoblog.js`.
+1. Copie `server/blog-engine/` (núcleo, `quality`, `sources`, `motor`, `motor-api`, `autoblog`, `autoblog-http`, adaptadores). Plugue `motorAction` no endpoint do editor (ações `motor-*`) e `autoblogEntry` no endpoint do cron (GET). **Não crie função nova em `api/`** sem checar o limite do plano.
 2. Crie o arquivo de configuração do site (modelo: `figueira-config.js`): nome, domínio, tabela, categorias com pautas, `topicPattern` (o que é do nicho) e, se quiser, `motor: { sourceHosts, coreTerms, trendDays, noise, minTermLength }`.
 3. Defina os **termos centrais** do nicho em `motor.coreTerms` (palavras que, repetidas em dois títulos, indicam o mesmo assunto). Sem isso a barreira de repetição fica mais frouxa.
 4. Aponte as fontes padrão do setor em `motor.sourceHosts` (portais oficiais que sempre valem).
@@ -56,6 +56,8 @@ Tudo que o motor gera termina em `status = review`. Publicar continua sendo ato 
 8. Rode `npm test`. Para provar no navegador, use servidor local com portal simulado e IA real (veja "Prova" abaixo).
 
 ## Cuidados que já custaram tempo
+
+- **Vercel Hobby aceita no máximo 12 funções por deploy.** O site já usava as 12: o primeiro deploy do motor falhou com `exceeded_serverless_functions_per_deployment`. Solução aplicada: a lógica fica em `server/blog-engine/` (não conta) e entra pelos endpoints existentes. Se o site mudar para Pro, dá para separar em endpoints próprios.
 
 - **Modelo Gemini padrão pode dar 404.** Sempre defina `FIGUEIRA_BLOG_GEMINI_MODEL`.
 - **PostgREST com `return=minimal` devolve corpo vazio** (201/204): não chame `.json()` sem ler o texto antes.

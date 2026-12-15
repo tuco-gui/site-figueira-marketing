@@ -2,6 +2,7 @@ import {figueiraBlog as cfg} from '../../server/blog-engine/figueira-config.js';
 import {createRepository,createGoogleSources,requestAI} from '../../server/blog-engine/adapters.js';
 import {requestCover} from '../../server/blog-engine/media.js';
 import {researchMarket,combineResearch} from '../../server/blog-engine/research.js';
+import {MOTOR_ACTIONS,motorAction} from '../../server/blog-engine/motor-api.js';
 import {error,cleanArticle,selectOpportunities,generationPrompt,optimizationRules,trim} from '../../server/blog-engine/core.js';
 const repo=createRepository(cfg), google=createGoogleSources(cfg);
 const respond=(res,status,data)=>{res.setHeader('Content-Type','application/json; charset=utf-8');res.setHeader('Cache-Control','private, no-store');res.setHeader('X-Robots-Tag','noindex, nofollow');return res.status(status).end(JSON.stringify(data));};
@@ -94,6 +95,7 @@ export default async function handler(req,res){
    const revised=await requestAI([generationPrompt(cfg,{term:article.title,category:article.category,source:article.source_type}),'Revisão humana: '+instruction,'Artigo original: '+article.content_markdown,'Preserve fatos verificáveis, categoria, slug e fontes; não publique.'].join('\n\n'));
    return respond(res,200,{article:cleanArticle(cfg,{...article,...revised,slug:article.slug,category:article.category,source_term:article.source_term,source_type:article.source_type,source_context:article.source_context})});
   }
+  if(MOTOR_ACTIONS.has(action))return respond(res,200,await motorAction({cfg,repo,token,body:b}));
   throw error(400,'Ação não reconhecida.');
  }catch(e){return respond(res,Number(e.status)||502,{error:e.status?e.message:'Falha editorial. Tente novamente.'});}
 }

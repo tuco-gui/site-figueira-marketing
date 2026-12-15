@@ -1,11 +1,13 @@
 import {timingSafeEqual,createHash} from 'node:crypto';
 import {figueiraBlog as cfg} from '../../server/blog-engine/figueira-config.js';
 import {createGoogleSources,requestAI} from '../../server/blog-engine/adapters.js';
+import {autoblogEntry} from '../../server/blog-engine/autoblog-http.js';
 import {cleanArticle,selectOpportunities,generationPrompt,error} from '../../server/blog-engine/core.js';
 const hash=s=>createHash('sha256').update(s).digest();
 const same=(a,b)=>a&&b&&timingSafeEqual(hash(a),hash(b));
 const send=(res,status,data)=>{res.setHeader('Content-Type','application/json');res.setHeader('Cache-Control','no-store');res.setHeader('X-Robots-Tag','noindex');return res.status(status).end(JSON.stringify(data));};
 export default async function handler(req,res){
+ if(req.method==='GET')return autoblogEntry(req,res);
  if(req.method!=='POST')return send(res,405,{error:'Método não permitido'});
  const secret=process.env.FIGUEIRA_BLOG_CRON_SECRET||'';
  if(secret.length<40||!same(req.headers.authorization||'','Bearer '+secret))return send(res,401,{error:'Não autorizado'});

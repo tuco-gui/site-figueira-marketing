@@ -1,10 +1,10 @@
 // Motor de blog padrão no painel: Gerar por tema, fila de temas, temas em alta, fontes confiáveis e interruptor "Aguardar revisão".
-// Acréscimo isolado: só monta uma caixa nova no painel Blog e fala com /api/institutional/blog-motor.
+// Acréscimo isolado: só monta uma caixa nova no painel Blog e fala com o endpoint do editor (ações motor-*).
 (()=>{
  const E=()=>window.FigueiraEditor,$=id=>document.getElementById(id);
  const el=(tag,text,cls)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text!==undefined)e.textContent=text;return e;};
  async function motor(action,extra={}){
-  const r=await fetch('/api/institutional/blog-motor',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+E().token()},body:JSON.stringify({action,...extra})});
+  const r=await fetch('/api/institutional/blog-editor',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+E().token()},body:JSON.stringify({action:'motor-'+action,...extra})});
   const d=await r.json().catch(()=>({error:'Servidor editorial indisponível.'}));
   if(!r.ok)throw Error(d.error||'Falha na operação.');
   return d;

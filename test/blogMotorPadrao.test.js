@@ -152,7 +152,7 @@ test('store do autoblog usa o segredo do worker e a função nova',async()=>{
 });
 
 test('endpoint do autoblog: segredo errado 401, automação desligada 409',async()=>{
- const h=(await import('../api/institutional/blog-autoblog.js')).default;
+ const h=(await import('../api/institutional/blog-cron.js')).default;
  const mk=(method,auth)=>({req:{method,headers:{authorization:auth}},res:{setHeader(){},status(c){this.c=c;return this;},end(b){this.b=b;return this;}}});
  let x=mk('GET','Bearer errado');await h(x.req,x.res);
  assert.equal(x.res.c,401);
