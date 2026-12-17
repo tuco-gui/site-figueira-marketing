@@ -37,7 +37,7 @@ const RESOURCES = {
   ads: 'ads_recommendations',
   indexing: 'indexing_inspections',
   social: 'social_posts',
-  leads: 'site_leads',
+  leads: 'figueira_admin_site_leads',
   users: 'client_users',
 }
 
