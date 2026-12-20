@@ -176,12 +176,12 @@ export default function SolutionsGrid() {
                   flex-shrink-0 px-4 lg:px-5 py-3 text-sm font-medium
                   border-b-2 transition-all duration-200 whitespace-nowrap inline-flex items-center gap-2
                   ${activeTab === i
-                    ? 'border-[#C4191F] text-[#C4191F] bg-[#C4191F]/10'
-                    : 'border-transparent text-white/50 hover:text-white/80 hover:border-white/20'
+                    ? 'border-[#F87171] text-[#F87171] bg-[#C4191F]/10'
+                    : 'border-transparent text-white/70 hover:text-white/80 hover:border-white/20'
                   }
                 `}
               >
-                <span className={activeTab === i ? "text-[#C4191F]" : "text-white/35"}><SolutionGlyph index={i} /></span>
+                <span className={activeTab === i ? "text-[#F87171]" : "text-white/65"}><SolutionGlyph index={i} /></span>
                 {tab.title}
               </button>
             ))}
@@ -208,13 +208,13 @@ export default function SolutionsGrid() {
                   <h3 className="font-display font-black text-2xl lg:text-3xl tracking-tight leading-tight text-white mb-3">
                     {active.title}
                   </h3>
-                  <p className="text-base text-white/50 italic">{active.tagline}</p>
+                  <p className="text-base text-white/70 italic">{active.tagline}</p>
                 </div>
               </div>
               <p className="text-white/60 leading-relaxed mb-8">
                 {active.description}
               </p>
-              <h4 className="font-heading font-bold text-sm text-white/40 uppercase tracking-wider mb-4">
+              <h4 className="font-heading font-bold text-sm text-white/65 uppercase tracking-wider mb-4">
                 Entregáveis
               </h4>
               <ul className="space-y-2.5 mb-8">
@@ -238,6 +238,8 @@ export default function SolutionsGrid() {
               <div className="rounded-2xl overflow-hidden shadow-2xl shadow-black/30">
                 <img
                   src={active.image}
+                  loading="lazy"
+                  decoding="async"
                   alt={active.title}
                   className="w-full h-auto"
                   width={600}

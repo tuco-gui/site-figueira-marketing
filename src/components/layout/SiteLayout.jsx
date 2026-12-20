@@ -48,7 +48,7 @@ export default function SiteLayout() {
   }, [consent,pathname]);
   const choose = value => { try { localStorage.setItem("figueira-analytics-consent",value); } catch {} setConsent(value); if(value === "rejected") { const loaded = Boolean(document.getElementById("figueira-gtm")); window.__figueiraRevokeConsent?.(); if(loaded) window.location.reload(); } };
   return (
-    <div className="min-h-screen flex flex-col">
+    <div className="min-h-screen flex flex-col figueira-institutional" style={{"--accent":"145 100% 25%"}}>
       <Navbar />
       <main className="flex-1">
         <Outlet />

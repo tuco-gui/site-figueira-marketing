@@ -103,7 +103,7 @@ function PartnerLogo({ item }) {
     return <img src={item.asset} alt={item.name} className="h-10 sm:h-11 max-w-[150px] object-contain" loading="lazy" onError={() => setFailed(true)} />;
   }
 
-  if (item.slug && !failed) {
+  if (item.slug && item.slug !== 'pipefy' && !failed) {
     return <img src={`https://cdn.simpleicons.org/${item.slug}/111111`} alt={item.name} className="h-8 sm:h-9 max-w-[132px] object-contain" loading="lazy" onError={() => setFailed(true)} />;
   }
 

@@ -25,7 +25,7 @@ export default function Footer() {
             <div className="lg:col-span-4">
               <div className="mb-6">
                 <div className="font-display font-black text-2xl text-white tracking-tight">FIGUEIRA <span className="text-[#C4191F]">MARKETING</span></div>
-                <div className="text-sm text-white/45 mt-1">Propósito & Performance</div>
+                <div className="text-sm text-white/65 mt-1">Propósito & Performance</div>
               </div>
               <p className="text-white/60 text-sm leading-relaxed max-w-sm mb-8">
                 Marketing, vendas e tecnologia conectados para trabalhar o que mais limita o crescimento da sua empresa.
@@ -39,7 +39,7 @@ export default function Footer() {
             </div>
 
             <div className="lg:col-span-3">
-              <h4 className="font-mono text-xs uppercase tracking-wider text-white/40 mb-5">Soluções</h4>
+              <h2 className="font-mono text-xs uppercase tracking-wider text-white/65 mb-5">Soluções</h2>
               <ul className="space-y-3">
                 {solutions.map((item) => (
                   <li key={item.path}>
@@ -50,7 +50,7 @@ export default function Footer() {
             </div>
 
             <div className="lg:col-span-2">
-              <h4 className="font-mono text-xs uppercase tracking-wider text-white/40 mb-5">Empresa</h4>
+              <h2 className="font-mono text-xs uppercase tracking-wider text-white/65 mb-5">Empresa</h2>
               <ul className="space-y-3">
                 <li><Link to="/stack-digital" className="text-sm text-white/60 hover:text-white transition-colors">Stack Digital</Link></li>
                 <li><Link to="/cases" className="text-sm text-white/60 hover:text-white transition-colors">Cases</Link></li>
@@ -62,7 +62,7 @@ export default function Footer() {
             </div>
 
             <div className="lg:col-span-3">
-              <h4 className="font-mono text-xs uppercase tracking-wider text-white/40 mb-5">Contato</h4>
+              <h2 className="font-mono text-xs uppercase tracking-wider text-white/65 mb-5">Contato</h2>
               <ul className="space-y-3">
                 <li><a href="https://wa.me/5511951783049" target="_blank" rel="noopener noreferrer" className="text-sm text-white/60 hover:text-white transition-colors">WhatsApp</a></li>
                 <li><a href="https://instagram.com/figueiramarketing" target="_blank" rel="noopener noreferrer" className="text-sm text-white/60 hover:text-white transition-colors">Instagram</a></li>
@@ -74,8 +74,8 @@ export default function Footer() {
 
         <div className="border-t border-white/10 py-6">
           <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
-            <p className="text-xs text-white/40">© 2026 Figueira Marketing. Todos os direitos reservados.</p>
-            <p className="text-xs text-white/40 font-mono">Propósito e Performance</p>
+            <p className="text-xs text-white/65">© 2026 Figueira Marketing. Todos os direitos reservados.</p>
+            <p className="text-xs text-white/65 font-mono">Propósito e Performance</p>
           </div>
         </div>
       </div>

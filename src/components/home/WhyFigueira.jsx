@@ -83,8 +83,8 @@ export default function WhyFigueira({ teamImage }) {
                   decoding="async"
                   alt="Equipe Figueira Marketing"
                   className="w-full h-auto rounded-2xl"
-                  width={700}
-                  height={500}
+                  width={1344}
+                  height={768}
                 />
               </div>
             </div>
