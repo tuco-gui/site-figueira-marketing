@@ -2,6 +2,10 @@ import {renderInstitutionalPages} from './institutional-seo/build.mjs';
 import {readFile,writeFile,mkdir} from 'node:fs/promises';
 import {dirname,join} from 'node:path';
 const routes=[
+  ["/stack-digital/kommo","Kommo CRM | Implantação e automação comercial","Conheça as soluções da Figueira para implantação de Kommo CRM, WhatsApp, integrações e organização comercial."],
+  ["/stack-digital/pipefy","Pipefy | Processos e automações","Conheça as soluções da Figueira para organização de processos, workflows e automações com Pipefy."],
+  ["/stack-digital/zoho","Zoho | CRM e gestão integrada","Conheça as soluções da Figueira para CRM, gestão de processos e integração de ferramentas com Zoho."],
+  ["/stack-digital/hostinger","Hostinger | Infraestrutura digital e sites","Conheça as soluções da Figueira para hospedagem, sites e infraestrutura digital com Hostinger."],
   [
     "/",
     "Assessoria de Marketing, Vendas e Tecnologia",
@@ -94,23 +98,29 @@ const routes=[
   ]
 ];
 const origin='https://www.figueiramarketing.com.br';
-const base=await readFile('dist/index.html','utf8');
+const base=(await readFile('dist/index.html','utf8'))
+ .replace(/<script[^>]*src="\/consult\/[^"]+"[^>]*><\/script>/gi,'')
+ .replace(/<link[^>]*href="\/consult\/[^"]+"[^>]*>/gi,'');
+const brandLogo=origin+'/figueira-blog/logo.png';
+const socialImage='https://media.base44.com/images/public/6a35d36fce43a708f39a8f2e/23fdd92b2_generated_7fd24c53.png';
 const rendered=await renderInstitutionalPages();
 const esc=s=>s.replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');
 for(const [path,name,description] of routes){
  const title=name+' | Figueira Marketing';const url=origin+path;
  let html=base.replace(/<title>[\s\S]*?<\/title>/i,'<title>'+esc(title)+'</title>');
- for(const [attr,key,value] of [['name','description',description],['property','og:title',title],['property','og:description',description],['name','twitter:title',title],['name','twitter:description',description],['property','og:url',url],['property','og:site_name','Figueira Marketing']]){const tag='<meta '+attr+'="'+key+'" content="'+esc(value)+'" />';const re=new RegExp('<meta\\s+'+attr+'="'+key+'"[^>]*>','i');html=re.test(html)?html.replace(re,tag):html.replace('</head>',tag+'\n</head>');}
+ for(const [attr,key,value] of [['name','description',description],['property','og:title',title],['property','og:description',description],['name','twitter:title',title],['name','twitter:description',description],['property','og:url',url],['property','og:site_name','Figueira Marketing'],['property','og:locale','pt_BR'],['property','og:image',socialImage],['property','og:image:alt','Figueira Marketing: operação de marketing, vendas e dados'],['name','twitter:image',socialImage],['name','twitter:image:alt','Figueira Marketing: operação de marketing, vendas e dados']]){const tag='<meta '+attr+'="'+key+'" content="'+esc(value)+'" />';const re=new RegExp('<meta\\s+'+attr+'="'+key+'"[^>]*>','i');html=re.test(html)?html.replace(re,tag):html.replace('</head>',tag+'\n</head>');}
  html=html.replace(/<link\s+rel="canonical"[^>]*>/gi,'').replace('</head>','<link rel="canonical" href="'+url+'" />\n</head>');
- html=html.replace('<head>', '<head>\n'+"<script>\nwindow.dataLayer=window.dataLayer||[];\nwindow.gtag=function(){window.dataLayer.push(arguments);};\nwindow.gtag('consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});\nwindow.dataLayer.push({'gtm.start':Date.now(),event:'gtm.js'});\n</script>\n<script async id=\"figueira-gtm\" src=\"https://www.googletagmanager.com/gtm.js?id=GTM-MSTLCC2W\"></script>");
+ html=html.replace('<head>','<head>\n<link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />\n<script src="/figueira-consent.js"></script>');
  if(!rendered[path])throw Error('Missing institutional content: '+path);
  const root='<div id="root"></div>';
  if(!html.includes(root))throw Error('Missing root in institutional HTML');
  html=html.replace(root,()=>'<div id="root">'+rendered[path]+'</div>');
- const organization={'@context':'https://schema.org','@type':'Organization','@id':origin+'/#organization',name:'Figueira Marketing',url:origin+'/',email:'contato@figueiramarketing.com.br',description:'Assessoria de marketing, vendas e tecnologia.'};
+ const organization={'@context':'https://schema.org','@type':'Organization','@id':origin+'/#organization',name:'Figueira Marketing',url:origin+'/',logo:brandLogo,email:'contato@figueiramarketing.com.br',telephone:'+5511951783049',contactPoint:{'@type':'ContactPoint',contactType:'atendimento comercial',telephone:'+5511951783049',email:'contato@figueiramarketing.com.br',availableLanguage:'Portuguese',areaServed:'BR'},areaServed:{'@type':'Country',name:'Brasil'},description:'Assessoria de marketing, vendas e tecnologia.'};
  const webpage={'@context':'https://schema.org','@type':'WebPage','@id':url+'#webpage',url,name:title,description,inLanguage:'pt-BR',publisher:{'@id':organization['@id']}};
  const schema=path==='/'?[organization,webpage]:[organization,webpage,{'@context':'https://schema.org','@type':'BreadcrumbList',itemListElement:[{'@type':'ListItem',position:1,name:'Home',item:origin+'/'},{'@type':'ListItem',position:2,name,item:url}]}];
+ if(path.startsWith('/solucoes/'))schema.push({'@context':'https://schema.org','@type':'Service','@id':url+'#service',name,description,url,provider:{'@id':organization['@id']},areaServed:organization.areaServed});
  html=html.replace('</head>',()=>'<script type="application/ld+json">'+JSON.stringify(schema).replace(/</g,'\\u003c')+'</script>\n</head>');
+ if(!html.includes('property="og:image"')||!html.includes('name="twitter:image"')||(html.match(/rel="canonical"/g)||[]).length!==1)throw Error('SEO gate failed: '+path);
  const file=path==='/'?'dist/index.html':join('dist',path.slice(1)+'.html');await mkdir(dirname(file),{recursive:true});await writeFile(file,html);
 }
 console.log('[figueira-seo] '+routes.length+' institutional HTML routes');

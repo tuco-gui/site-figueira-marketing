@@ -23,7 +23,6 @@ export default function HeroSection({ heroImage }) {
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
   const imageY = useTransform(scrollYProgress, [0, 1], [0, reduce ? 0 : 90]);
   const imageScale = useTransform(scrollYProgress, [0, 1], [1.02, reduce ? 1.02 : 1.09]);
-  const copyY = useTransform(scrollYProgress, [0, 1], [0, reduce ? 0 : 34]);
 
   return (
     <section ref={ref} className="relative min-h-[84vh] lg:min-h-[88vh] flex items-center overflow-hidden pt-24 lg:pt-28 pb-12 lg:pb-16 bg-[#F7F6F2]">
@@ -37,7 +36,7 @@ export default function HeroSection({ heroImage }) {
 
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
         <div className="grid grid-cols-1 lg:grid-cols-[1.05fr_.95fr] gap-14 lg:gap-16 items-center">
-          <motion.div style={{ y: copyY }} className="relative z-10">
+          <div className="relative z-10">
             <div className="flex items-center gap-4 mb-8">
               <span className="text-[#C4191F]"><SignalMark /></span>
               <div>
@@ -46,29 +45,20 @@ export default function HeroSection({ heroImage }) {
               </div>
             </div>
 
-            <motion.h1
-              initial={{ opacity: 0, y: 28 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
+            <h1
               className="font-display font-black text-[clamp(2.65rem,5.25vw,5.35rem)] tracking-[-0.055em] leading-[0.9] max-w-4xl mb-7"
             >
               O crescimento não depende de fazer tudo.
               <span className="block text-[#C4191F] mt-2">Depende de agir no gargalo certo.</span>
-            </motion.h1>
+            </h1>
 
-            <motion.p
-              initial={{ opacity: 0, y: 18 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.16 }}
+            <p
               className="text-lg lg:text-xl text-muted-foreground leading-relaxed max-w-2xl mb-9"
             >
               A Figueira conecta marketing, vendas, tecnologia e dados para identificar o ponto que mais limita o resultado e transformar essa prioridade em execução mensurável.
-            </motion.p>
+            </p>
 
-            <motion.div
-              initial={{ opacity: 0, y: 18 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.28 }}
+            <div
               className="flex flex-col sm:flex-row gap-4 items-start"
             >
               <GreenCTA text="Quero identificar o gargalo" size="lg" />
@@ -78,17 +68,15 @@ export default function HeroSection({ heroImage }) {
               >
                 Conhecer as soluções
               </a>
-            </motion.div>
+            </div>
 
             <p className="mt-6 text-sm text-muted-foreground">
               Primeiro entendemos o contexto. Depois definimos o que vale atacar.
             </p>
-          </motion.div>
+          </div>
 
           <motion.div
-            initial={{ opacity: 0, x: 45 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.9, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
+            initial={false}
             className="relative hidden lg:block"
           >
             <motion.div
@@ -97,6 +85,8 @@ export default function HeroSection({ heroImage }) {
             >
               <motion.img
                 src={heroImage}
+                loading="lazy"
+                decoding="async"
                 alt="Operação de marketing, vendas e dados"
                 className="w-full h-[590px] object-cover"
                 style={{ scale: imageScale }}

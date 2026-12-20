@@ -9,10 +9,7 @@ export default function SiteLayout() {
   useEffect(() => {
     if (consent !== "accepted") return;
     if (!["www.figueiramarketing.com.br","figueiramarketing.com.br"].includes(window.location.hostname)) return;
-    if (!window.gtag || window.__figueiraConsentReady) return;
-    window.gtag("consent","update",{analytics_storage:"granted",ad_storage:"granted",ad_user_data:"denied",ad_personalization:"denied"});
-    window.__figueiraConsentReady = true;
-    window.dataLayer.push({event:"figueira_consent_ready"});
+    window.__figueiraStartConsent?.();
   }, [consent]);
   useEffect(() => {
     if (consent !== "accepted") return;
@@ -49,7 +46,7 @@ export default function SiteLayout() {
     window.addEventListener("scroll",scroll,{passive:true});
     return () => window.removeEventListener("scroll",scroll);
   }, [consent,pathname]);
-  const choose = value => { try { localStorage.setItem("figueira-analytics-consent",value); } catch {} setConsent(value); if(value === "rejected" && document.getElementById("figueira-gtm")) window.location.reload(); };
+  const choose = value => { try { localStorage.setItem("figueira-analytics-consent",value); } catch {} setConsent(value); if(value === "rejected") { const loaded = Boolean(document.getElementById("figueira-gtm")); window.__figueiraRevokeConsent?.(); if(loaded) window.location.reload(); } };
   return (
     <div className="min-h-screen flex flex-col">
       <Navbar />
@@ -57,7 +54,7 @@ export default function SiteLayout() {
         <Outlet />
       </main>
       <Footer />
-      {consent === null ? <aside role="region" aria-label="Preferências de cookies" className="fixed bottom-0 inset-x-0 z-50 bg-white text-black border-t p-4 shadow-lg"><p className="text-sm mb-2">Usamos cookies opcionais para medir visitas e desempenho de marketing. <a className="underline" href="/politica-de-privacidade">Política de privacidade</a>.</p><div className="flex gap-3"><button className="border rounded px-4 py-2" onClick={() => choose("rejected")}>Recusar</button><button className="border rounded px-4 py-2 bg-black text-white" onClick={() => choose("accepted")}>Aceitar</button></div></aside> : <button className="text-xs underline p-2 self-end" onClick={() => { try { localStorage.removeItem("figueira-analytics-consent"); } catch {} if(document.getElementById("figueira-gtm")) window.location.reload(); else setConsent(null); }}>Preferências de cookies</button>}
+      {consent === null ? <aside role="region" aria-label="Preferências de cookies" className="fixed bottom-0 inset-x-0 z-50 bg-white text-black border-t p-4 shadow-lg"><p className="text-sm mb-2">Usamos recursos essenciais para funcionamento e formulários. Com sua autorização, usamos cookies opcionais para medir visitas, experiência e desempenho de marketing. Recusar não impede o atendimento. <a className="underline" href="/politica-de-privacidade">Política de privacidade</a>.</p><div className="flex gap-3"><button className="border rounded px-4 py-2" onClick={() => choose("rejected")}>Recusar</button><button className="border rounded px-4 py-2 bg-black text-white" onClick={() => choose("accepted")}>Aceitar</button></div></aside> : <button className="text-xs underline p-2 self-end" onClick={() => { try { localStorage.removeItem("figueira-analytics-consent"); } catch {} const loaded = Boolean(document.getElementById("figueira-gtm")); window.__figueiraRevokeConsent?.(); if(loaded) window.location.reload(); else setConsent(null); }}>Preferências de cookies</button>}
     </div>
   );
 }

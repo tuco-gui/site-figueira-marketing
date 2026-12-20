@@ -15,10 +15,11 @@
   const s=document.createElement('script');s.async=true;s.id='figueira-gtm';s.src='https://www.googletagmanager.com/gtm.js?id='+encodeURIComponent(data.gtm);
   s.onload=()=>{loaded=true;view();};document.head.append(s);
  }
- function choose(value){try{localStorage.setItem(data.consentKey,value);}catch{}if(el)el.hidden=true;if(value==='accepted')accept();}
+ function revoke(){if(consent&&window.gtag)window.gtag('consent','update',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});consent=false;document.cookie.split(';').map(c=>c.split('=')[0].trim()).filter(n=>/^(?:_ga(?:_|$)|_gid$|_gat|_gcl|_fbp$|_fbc$|_clck$|_clsk$)/.test(n)).forEach(n=>{const exp='=; Max-Age=0; Path=/; SameSite=Lax';document.cookie=n+exp;document.cookie=n+exp+'; Domain=.figueiramarketing.com.br';});}
+ function choose(value){try{localStorage.setItem(data.consentKey,value);}catch{}if(el)el.hidden=true;if(value==='accepted')accept();else {const hadConsent=consent;revoke();if(hadConsent)location.reload();}}
  document.getElementById('blog-accept')?.addEventListener('click',()=>choose('accepted'));
  document.getElementById('blog-reject')?.addEventListener('click',()=>choose('rejected'));
- document.getElementById('blog-cookie-preferences')?.addEventListener('click',()=>{try{localStorage.removeItem(data.consentKey);}catch{}location.reload();});
+ document.getElementById('blog-cookie-preferences')?.addEventListener('click',()=>{try{localStorage.removeItem(data.consentKey);}catch{}revoke();location.reload();});
  if(pref()==='accepted')accept();else if(pref()===null&&el)el.hidden=false;
  function read(){if(data.slug&&consent&&loaded&&!readSent&&depth>=75&&Date.now()-startedAt>=30000){readSent=true;send('blog_article_read',{article_slug:data.slug,article_category:data.category});}}
  addEventListener('scroll',()=>{if(!consent||!loaded)return;const max=document.documentElement.scrollHeight-innerHeight;if(max<=1)return;depth=Math.min(100,scrollY/max*100);if(max-scrollY<=2)depth=100;for(const t of [25,50,75,90,100])if(depth>=t&&!reached.has(t)){reached.add(t);window.dataLayer.push({event:'figueira_scroll_'+t});}read();},{passive:true});

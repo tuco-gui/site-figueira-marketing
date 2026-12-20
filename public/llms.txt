@@ -40,3 +40,10 @@ E-mail comercial: contato@figueiramarketing.com.br. WhatsApp: +55 11 95178-3049.
 - [Blog](https://www.figueiramarketing.com.br/blog): conteúdos públicos da Figueira Marketing.
 - [Sitemap](https://www.figueiramarketing.com.br/sitemap.xml): páginas institucionais.
 - [Sitemap do blog](https://www.figueiramarketing.com.br/blog-sitemap.xml): artigos publicados.
+
+## Tecnologias e integrações
+
+- [Kommo CRM | Implantação e automação comercial](https://www.figueiramarketing.com.br/stack-digital/kommo)
+- [Pipefy | Processos e automações](https://www.figueiramarketing.com.br/stack-digital/pipefy)
+- [Zoho | CRM e gestão integrada](https://www.figueiramarketing.com.br/stack-digital/zoho)
+- [Hostinger | Infraestrutura digital e sites](https://www.figueiramarketing.com.br/stack-digital/hostinger)

@@ -10,6 +10,7 @@ import Cases from '../../src/pages/Cases.jsx';
 import Contato from '../../src/pages/Contato.jsx';
 import GrowthMarketing from '../../src/pages/GrowthMarketing.jsx';
 import StackDigital from '../../src/pages/StackDigital.jsx';
+import PartnerLandingPage from '../../src/pages/PartnerLandingPage.jsx';
 import EstrategiaGrowth from '../../src/pages/solutions/EstrategiaGrowth.jsx';
 import Gestao from '../../src/pages/solutions/Gestao.jsx';
 import MidiaPaga from '../../src/pages/solutions/MidiaPaga.jsx';
@@ -26,6 +27,7 @@ import { writeFileSync } from 'node:fs';
 const pages = {
  '/': Home, '/sobre': Sobre, '/cases': Cases, '/contato': Contato,
  '/recursos/growth-marketing': GrowthMarketing, '/stack-digital': StackDigital,
+ '/stack-digital/kommo':PartnerLandingPage,'/stack-digital/pipefy':PartnerLandingPage,'/stack-digital/zoho':PartnerLandingPage,'/stack-digital/hostinger':PartnerLandingPage,
  '/solucoes/estrategia-growth': EstrategiaGrowth, '/solucoes/gestao': Gestao,
  '/solucoes/midia-paga': MidiaPaga, '/solucoes/criativos': Criativos,
  '/solucoes/paginas-conversao': PaginasConversao, '/solucoes/crm': CRM,
@@ -40,7 +42,7 @@ for (const [path, Page] of Object.entries(pages)) {
    <MotionConfig reducedMotion="always" isStatic>
     <AnimatePresence initial={false}>
      <div key={path}>
-      <Routes><Route element={<SiteLayout />}><Route path={path} element={<Page />} /></Route></Routes>
+      <Routes><Route element={<SiteLayout />}><Route path={path.startsWith("/stack-digital/")?"/stack-digital/:partner":path} element={<Page />} /></Route></Routes>
      </div>
     </AnimatePresence>
    </MotionConfig>

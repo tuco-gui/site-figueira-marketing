@@ -73,9 +73,7 @@ export default function Contato() {
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-16">
             {/* Left - Info */}
             <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6 }}
+              initial={false}
             >
               <span className="inline-flex items-center px-3 py-1 rounded-full bg-secondary text-xs font-mono font-medium text-muted-foreground uppercase tracking-wider mb-6">
                 Contato
@@ -122,9 +120,7 @@ export default function Contato() {
 
             {/* Right - Form */}
             <motion.div
-              initial={{ opacity: 0, x: 30 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.7, delay: 0.2 }}
+              initial={false}
             >
               {submitted ? (
                 <div className="flex flex-col items-center justify-center h-full text-center p-8 rounded-2xl border border-border bg-secondary/30">
