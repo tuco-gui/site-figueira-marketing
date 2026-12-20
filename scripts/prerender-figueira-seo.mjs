@@ -100,7 +100,8 @@ const routes=[
 const origin='https://www.figueiramarketing.com.br';
 const base=(await readFile('dist/index.html','utf8'))
  .replace(/<script[^>]*src="\/consult\/[^"]+"[^>]*><\/script>/gi,'')
- .replace(/<link[^>]*href="\/consult\/[^"]+"[^>]*>/gi,'');
+ .replace(/<link[^>]*href="\/consult\/[^"]+"[^>]*>/gi,'')
+ .replace('display=swap','display=optional');
 const brandLogo=origin+'/figueira-blog/logo.png';
 const socialImage='https://media.base44.com/images/public/6a35d36fce43a708f39a8f2e/23fdd92b2_generated_7fd24c53.png';
 const rendered=await renderInstitutionalPages();
@@ -110,7 +111,7 @@ for(const [path,name,description] of routes){
  let html=base.replace(/<title>[\s\S]*?<\/title>/i,'<title>'+esc(title)+'</title>');
  for(const [attr,key,value] of [['name','description',description],['property','og:title',title],['property','og:description',description],['name','twitter:title',title],['name','twitter:description',description],['property','og:url',url],['property','og:site_name','Figueira Marketing'],['property','og:locale','pt_BR'],['property','og:image',socialImage],['property','og:image:alt','Figueira Marketing: operação de marketing, vendas e dados'],['name','twitter:image',socialImage],['name','twitter:image:alt','Figueira Marketing: operação de marketing, vendas e dados']]){const tag='<meta '+attr+'="'+key+'" content="'+esc(value)+'" />';const re=new RegExp('<meta\\s+'+attr+'="'+key+'"[^>]*>','i');html=re.test(html)?html.replace(re,tag):html.replace('</head>',tag+'\n</head>');}
  html=html.replace(/<link\s+rel="canonical"[^>]*>/gi,'').replace('</head>','<link rel="canonical" href="'+url+'" />\n</head>');
- html=html.replace('<head>','<head>\n<link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />\n<script src="/figueira-consent.js"></script>');
+ html=html.replace('<head>','<head>\n<script src="/figueira-consent.js"></script>');
  if(!rendered[path])throw Error('Missing institutional content: '+path);
  const root='<div id="root"></div>';
  if(!html.includes(root))throw Error('Missing root in institutional HTML');

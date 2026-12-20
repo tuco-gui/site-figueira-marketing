@@ -79,6 +79,8 @@ export default function WhyFigueira({ teamImage }) {
               <div className="rounded-2xl overflow-hidden">
                 <img
                   src={teamImage}
+                  loading="lazy"
+                  decoding="async"
                   alt="Equipe Figueira Marketing"
                   className="w-full h-auto rounded-2xl"
                   width={700}
